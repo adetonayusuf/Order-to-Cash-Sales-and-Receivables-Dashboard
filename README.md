@@ -19,6 +19,12 @@ A distributor delivers goods today and gets paid weeks later. In between, the cu
 3. **Can we trust the numbers?** Two sets of records should show the same amount owed.
 4. **How much might we never collect?**
 
+## The one-minute version, no accounting needed
+
+[![Five slides from the carousel](images/story_preview.png)](media/order-to-cash-carousel.pdf)
+
+**[Read the carousel (PDF)](media/order-to-cash-carousel.pdf)** · **[Watch the video (MP4, 64 seconds)](media/order-to-cash-story.mp4)**
+
 ## Headline results (FY2026, October 2025 to September 2026)
 
 | Question | Answer |
@@ -105,6 +111,7 @@ The password is read from `.env`, which Git ignores.
 ├── results/         the answer to each business question, as CSV
 ├── data/answer_key/ what was planted in the data
 ├── docs/            findings and data model
+├── media/           plain-English carousel and video
 └── images/          report pages
 ```
 
