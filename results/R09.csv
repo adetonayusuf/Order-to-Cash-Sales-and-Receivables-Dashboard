@@ -1,0 +1,73 @@
+﻿customer_name,branch_name,channel,credit_limit_ngn_m,owed_ngn_m,over_limit_ngn_m,used_pct,overdue_ngn_m
+Amberton Global Supplies Ogbomoso Ltd,Ibadan,Key Distributor,125.0,214.8,89.8,172,90.0
+Westbridge Trading Awka Ltd,Onitsha,Key Distributor,200.0,267.3,67.3,134,2.1
+Harmattan Trading Fagge Ltd,Kano,Key Distributor,135.5,200.1,64.6,148,109.9
+Oakmere Trading Nasarawa Ltd,Kano,Key Distributor,27.5,91.9,64.4,334,40.4
+Fairwell Supermarket Nasarawa Ltd,Kano,Supermarket,16.5,52.0,35.5,315,24.3
+Unityfield Merchants Sabon Gari Ltd,Kano,Wholesaler,18.0,50.8,32.8,282,31.1
+Sunfield Distribution Wuse Ltd,Abuja,Key Distributor,32.0,63.1,31.1,197,12.7
+Rivergate Enterprises Sabon Gari Ltd,Kano,Wholesaler,18.0,42.5,24.5,236,32.7
+Broadway Global Supplies Oyigbo Ltd,Port Harcourt,Key Distributor,67.5,89.0,21.5,132,21.4
+Cedarpoint Ventures Ogbomoso Ltd,Ibadan,Wholesaler,25.5,43.7,18.2,171,43.7
+Silverleaf Enterprises Bichi Ltd,Kano,Wholesaler,7.5,24.5,17.0,326,4.7
+Eastmoor Superstores Nasarawa Ltd,Kano,Supermarket,23.5,39.1,15.6,166,16.4
+Highmark Schools Marina Ltd,Lagos Island,Institution,66.0,81.6,15.6,124,37.3
+Ironwood Wholesale Yaba Ltd,Lagos Mainland,Wholesaler,33.5,49.1,15.6,147,8.7
+Highmark Supermarket Bichi Ltd,Kano,Supermarket,27.0,41.1,14.1,152,8.9
+Sandgrove Ventures Ikeja Ltd,Lagos Mainland,Wholesaler,10.5,24.4,13.9,233,3.7
+Sunfield Corner Shop Kubwa,Abuja,Retailer,12.0,25.9,13.9,216,26.0
+Ironwood Supermarket Nasarawa Ltd,Kano,Supermarket,14.0,27.6,13.6,197,25.3
+Cedarpoint Wholesale Ajah Ltd,Lagos Island,Wholesaler,27.0,39.1,12.1,145,24.9
+Goldmarsh Catering Lekki Ltd,Lagos Island,Institution,21.0,32.5,11.5,155,9.8
+Oakmere Mart Ikeja Ltd,Lagos Mainland,Supermarket,13.0,24.4,11.4,187,7.8
+Westbridge Mart Wuse Ltd,Abuja,Supermarket,5.5,16.7,11.2,304,0.2
+Sunfield Merchants Awka Ltd,Onitsha,Wholesaler,13.0,23.6,10.6,182,13.7
+Bluecrest Supermarket Main Market Ltd,Onitsha,Supermarket,9.0,19.4,10.4,215,11.3
+Harmattan Merchants Bichi Ltd,Kano,Wholesaler,22.0,32.1,10.1,146,32.1
+Whitmore Mart Yaba Ltd,Lagos Mainland,Supermarket,41.5,51.0,9.5,123,7.2
+Redcliff Stores Nasarawa,Kano,Retailer,12.0,20.0,8.0,166,10.5
+Rivergate Mart Awka Ltd,Onitsha,Supermarket,13.0,20.8,7.8,160,16.0
+Amberton Wholesale Ogbomoso Ltd,Ibadan,Wholesaler,8.0,14.9,6.9,186,0.1
+Rivergate Hospital Wuse Ltd,Abuja,Institution,32.0,38.2,6.2,119,4.1
+Stonebay Wholesale Oshodi Ltd,Lagos Mainland,Wholesaler,11.5,17.2,5.7,149,0.2
+Cedarpoint Wholesale Oshodi Ltd,Lagos Mainland,Wholesaler,9.5,15.1,5.6,159,2.3
+Lakemont Superstores Agege Ltd,Lagos Mainland,Supermarket,6.5,12.1,5.6,187,3.1
+Whitmore Superstores Ikeja Ltd,Lagos Mainland,Supermarket,12.5,18.0,5.5,144,1.1
+Northgate Global Supplies Nnewi Ltd,Onitsha,Key Distributor,66.0,71.2,5.2,108,0.0
+PALMRIDGE SCHOOLS AJAH LIMITED,Lagos Island,Institution,10.5,15.5,5.0,147,0.0
+Lakemont Merchants Sabon Gari Ltd,Kano,Wholesaler,24.0,28.9,4.9,120,15.5
+Springvale Ventures Bichi Ltd,Kano,Wholesaler,18.5,22.9,4.4,124,17.8
+Whitmore Merchants Nasarawa Ltd,Kano,Wholesaler,54.5,58.7,4.2,108,29.0
+Clearbrook Mart Trans Amadi Ltd,Port Harcourt,Supermarket,12.0,16.1,4.1,134,0.1
+Eastmoor Distribution Yaba Ltd,Lagos Mainland,Key Distributor,97.0,101.0,4.0,104,0.4
+Bluecrest Merchants Garki Ltd,Abuja,Wholesaler,9.0,12.7,3.7,141,0.1
+Amberton Ventures Bichi Ltd,Kano,Wholesaler,22.0,25.6,3.6,116,23.4
+Harmattan Provisions Bichi,Kano,Retailer,3.0,6.5,3.5,217,5.0
+Broadway Provisions Sabon Gari,Kano,Retailer,7.0,10.4,3.4,149,10.4
+Sunfield Schools Sabon Gari Ltd,Kano,Institution,7.0,10.3,3.3,147,3.7
+Amberton Mart Awka Ltd,Onitsha,Supermarket,33.0,36.3,3.3,110,11.5
+Bluecrest Supermarket Lekki Ltd,Lagos Island,Supermarket,13.0,15.3,2.3,118,0.2
+Redcliff Ventures Nnewi Ltd,Onitsha,Wholesaler,12.0,14.2,2.2,119,3.9
+Oakmere Ventures Ikeja Ltd,Lagos Mainland,Wholesaler,15.0,17.2,2.2,115,0.3
+Silverleaf Enterprises Epe Ltd,Lagos Island,Wholesaler,8.0,10.2,2.2,128,2.4
+Westbridge Supermarket Fagge Ltd,Kano,Supermarket,65.0,67.0,2.0,103,7.4
+Westbridge Provisions Wuse,Abuja,Retailer,9.5,11.3,1.8,119,7.7
+Fairwell Hotels Lekki Ltd,Lagos Island,Institution,19.5,21.2,1.7,109,0.0
+Highmark Corner Shop Ogbomoso,Ibadan,Retailer,0.5,2.1,1.6,426,0.9
+Lakemont Corner Shop Lekki,Lagos Island,Retailer,6.0,7.5,1.5,126,4.6
+Morningstar Stores Rumuola,Port Harcourt,Retailer,3.5,4.7,1.2,133,1.5
+Eastmoor Ventures Trans Amadi Ltd,Port Harcourt,Wholesaler,16.5,17.7,1.2,107,0.0
+Sunfield Wholesale Challenge Ltd,Ibadan,Wholesaler,11.5,12.6,1.1,110,3.1
+Cedarpoint Merchants Fagge Ltd,Kano,Wholesaler,61.0,62.0,1.0,102,46.2
+Kingsmoor Corner Shop Yaba,Lagos Mainland,Retailer,1.0,1.9,0.9,191,0.4
+Meadowlark Provisions Ikeja,Lagos Mainland,Retailer,2.0,2.8,0.8,139,0.1
+Redcliff Wholesale Agege Ltd,Lagos Mainland,Wholesaler,8.0,8.8,0.8,110,1.6
+Whitmore Supermarket Fagge Ltd,Kano,Supermarket,42.0,42.7,0.7,102,6.6
+Cedarpoint Provisions Garki,Abuja,Retailer,3.0,3.7,0.7,124,1.9
+Unityfield Catering Marina Ltd,Lagos Island,Institution,12.0,12.5,0.5,104,10.3
+Crestline Mini Mart Yaba,Lagos Mainland,Retailer,1.0,1.4,0.4,141,0.0
+Whitmore Superstores Nasarawa Ltd,Kano,Supermarket,33.0,33.4,0.4,101,25.4
+Springvale Ventures Eleme Ltd,Port Harcourt,Wholesaler,9.5,9.8,0.3,103,7.7
+Eastmoor Mini Mart Awka,Onitsha,Retailer,1.0,1.2,0.2,115,0.8
+Eastmoor Supermarket Sabon Gari Ltd,Kano,Supermarket,59.5,59.7,0.2,100,44.0
+Crestline Provisions Agege,Lagos Mainland,Retailer,4.0,4.1,0.1,102,2.5

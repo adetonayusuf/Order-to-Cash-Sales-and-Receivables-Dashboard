@@ -1,0 +1,41 @@
+﻿sales_rank,product_name,category,net_sales_ngn_m,cumulative_pct,profit_rank,gross_margin_pct,abc_class
+1,Doravita Parboiled Rice,Staples,3286.1,5.2,13,7.23,A
+2,Nakwisi Seasoning Cubes,Seasoning,3168.7,10.3,1,16.45,A
+3,Tulmara Milk Sachet,Dairy,2819.7,14.8,6,11.60,A
+4,Tulmara Powdered Milk,Dairy,2600.3,18.9,7,12.28,A
+5,Mirovelle Toothpaste,Personal Care,2490.9,22.9,2,20.14,A
+6,Brelosan Detergent,Home Care,2346.6,26.6,5,15.13,A
+7,Nakwisi Tomato Paste,Seasoning,2272.8,30.2,4,16.75,A
+8,Tulmara Evaporated Milk,Dairy,2215.9,33.8,10,11.24,A
+9,Wurapak Chicken Noodles,Noodles & Pasta,2187.6,37.3,14,10.83,A
+10,Kemsolo Vegetable Oil,Staples,2158.7,40.7,26,7.56,A
+11,Wurapak Spaghetti,Noodles & Pasta,2055.0,44.0,17,10.50,A
+12,Obirex Cocoa Drink,Beverages,1988.4,47.1,9,13.64,A
+13,Mirovelle Bath Soap,Personal Care,1906.4,50.2,3,20.24,A
+14,Wurapak Onion Noodles,Noodles & Pasta,1785.9,53.0,23,10.52,A
+15,Zenfola Malt,Beverages,1725.1,55.8,12,14.07,A
+16,Brelosan Bar Soap,Home Care,1626.2,58.4,11,15.26,A
+17,Zenfola Cola,Beverages,1509.1,60.8,18,13.90,A
+18,Mirovelle Body Lotion,Personal Care,1421.2,63.0,8,19.93,A
+19,Nakwisi Chicken Powder,Seasoning,1421.1,65.3,15,16.38,A
+20,Doravita Wheat Flour,Staples,1377.8,67.5,38,7.45,A
+21,Doravita Semolina,Staples,1309.4,69.6,37,7.89,A
+22,Pakaluna Cream Biscuit,Biscuits & Snacks,1287.0,71.6,16,17.98,B
+23,Wurapak Family Noodles,Noodles & Pasta,1251.8,73.6,30,10.67,B
+24,Zenfola Orange,Beverages,1246.0,75.6,24,14.60,B
+25,Brelosan Dishwash,Home Care,1242.5,77.6,21,15.27,B
+26,Zenfola Energy,Beverages,1220.0,79.5,25,14.15,B
+27,Pakaluna Cabin Biscuit,Biscuits & Snacks,1120.4,81.3,19,18.21,B
+28,Wurapak Macaroni,Noodles & Pasta,1093.5,83.1,35,10.97,B
+29,Pakaluna Digestive,Biscuits & Snacks,1049.0,84.7,20,18.19,B
+30,Kemsolo Palm Oil,Staples,1016.1,86.4,39,7.56,B
+31,Tulmara Yoghurt Drink,Dairy,1013.4,88.0,34,11.86,B
+32,Brelosan Insecticide,Home Care,980.1,89.5,28,15.27,B
+33,Obirex Black Tea,Beverages,964.6,91.1,31,13.74,C
+34,Mirovelle Petroleum Jelly,Personal Care,951.3,92.6,22,19.86,C
+35,Pakaluna Plantain Chips,Biscuits & Snacks,873.5,94.0,27,17.96,C
+36,Nakwisi Curry & Thyme,Seasoning,854.9,95.3,29,16.80,C
+37,Brelosan Bleach,Home Care,839.0,96.7,33,15.31,C
+38,Zenfola Table Water,Beverages,757.7,97.9,36,14.13,C
+39,Pakaluna Candy Mix,Biscuits & Snacks,751.2,99.1,32,17.50,C
+40,Doravita Iodised Salt,Staples,579.1,100.0,40,7.84,C

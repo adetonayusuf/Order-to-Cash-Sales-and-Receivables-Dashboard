@@ -1,0 +1,80 @@
+table Date
+	lineageTag: 9fe5ee5a-56fe-5ce9-9b16-3f8d96af92f4
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: a6906e75-096c-5b22-bb19-6ef530437121
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 97347ac5-ddc9-5203-b9ff-5e1babab190c
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column Month
+		dataType: string
+		lineageTag: 2a7c5d20-975a-557f-a5b4-06e78ce2822f
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: 'Month Sort'
+
+	column 'Month Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: be7ec59d-3ccc-5521-9848-bb7ab07c01f4
+		summarizeBy: none
+		sourceColumn: month_sort
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 3dba7903-70aa-5cf1-b19e-cfe77b510e1b
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Financial Month No'
+
+	column 'Financial Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51ca19a7-5ec7-56f7-b8cf-f8847eeba595
+		summarizeBy: none
+		sourceColumn: financial_month_no
+
+	column 'Financial Year'
+		dataType: string
+		lineageTag: fb5b8dbf-c4d0-5090-b284-52790abc51a2
+		summarizeBy: none
+		sourceColumn: financial_year
+
+	column 'Financial Quarter'
+		dataType: string
+		lineageTag: b8951ddc-a654-593b-9de6-64e9fc50edda
+		summarizeBy: none
+		sourceColumn: financial_quarter
+		sortByColumn: 'Financial Quarter Sort'
+
+	column 'Financial Quarter Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1edbe749-2d9b-5d31-bb99-61d6acae228d
+		summarizeBy: none
+		sourceColumn: financial_quarter_sort
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "dates"]}[Data],
+				    ShortMonth = Table.AddColumn(Data, "month_short", each Date.ToText([month_start], [Format = "MMM yy", Culture = "en-GB"]), type text)
+				in
+				    ShortMonth
+

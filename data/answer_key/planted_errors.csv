@@ -1,0 +1,1011 @@
+error_type,table_name,record_id,detail,amount_naira
+duplicate_customer,customers,C0421,Same customer as C0336,0.0
+duplicate_customer,customers,C0422,Same customer as C0082,0.0
+duplicate_customer,customers,C0423,Same customer as C0020,0.0
+duplicate_customer,customers,C0424,Same customer as C0016,0.0
+duplicate_customer,customers,C0425,Same customer as C0044,0.0
+duplicate_customer,customers,C0426,Same customer as C0322,0.0
+duplicate_customer,customers,C0427,Same customer as C0382,0.0
+duplicate_customer,customers,C0428,Same customer as C0055,0.0
+price_not_on_list,invoice_lines,INV038072-7,"List 18100, invoiced 19910",8778.5
+price_not_on_list,invoice_lines,INV018648-2,"List 2500, invoiced 2250",-15925.0
+price_not_on_list,invoice_lines,INV039149-2,"List 7000, invoiced 7700",9702.0
+price_not_on_list,invoice_lines,INV037667-2,"List 8700, invoiced 6960",-24795.0
+price_not_on_list,invoice_lines,INV048674-1,"List 23000, invoiced 20700",-11500.0
+price_not_on_list,invoice_lines,INV015239-2,"List 44250, invoiced 39820",-26580.0
+price_not_on_list,invoice_lines,INV049949-8,"List 18000, invoiced 16200",-46899.0
+price_not_on_list,invoice_lines,INV015380-8,"List 18150, invoiced 15430",-211099.2
+price_not_on_list,invoice_lines,INV003403-1,"List 34700, invoiced 29500",-92664.0
+price_not_on_list,invoice_lines,INV050123-5,"List 18500, invoiced 14800",-171384.0
+price_not_on_list,invoice_lines,INV020548-9,"List 6100, invoiced 6710",79422.0
+price_not_on_list,invoice_lines,INV015711-3,"List 7700, invoiced 6930",-39239.2
+price_not_on_list,invoice_lines,INV041817-2,"List 17850, invoiced 15170",-13266.0
+price_not_on_list,invoice_lines,INV043317-4,"List 15250, invoiced 12200",-85796.5
+price_not_on_list,invoice_lines,INV007161-3,"List 31050, invoiced 27940",-181235.25
+price_not_on_list,invoice_lines,INV023810-1,"List 20450, invoiced 17380",-9117.9
+price_not_on_list,invoice_lines,INV006368-2,"List 17000, invoiced 15300",-61327.5
+price_not_on_list,invoice_lines,INV034785-7,"List 9850, invoiced 8370",-84360.0
+price_not_on_list,invoice_lines,INV037482-1,"List 17600, invoiced 15840",-27033.6
+price_not_on_list,invoice_lines,INV046236-1,"List 23000, invoiced 25300",73623.0
+price_not_on_list,invoice_lines,INV009711-3,"List 15450, invoiced 13130",-6960.0
+price_not_on_list,invoice_lines,INV036915-2,"List 13500, invoiced 11480",-88435.6
+price_not_on_list,invoice_lines,INV010493-6,"List 30300, invoiced 24240",-216372.3
+price_not_on_list,invoice_lines,INV013483-6,"List 7200, invoiced 6480",-59940.0
+price_not_on_list,invoice_lines,INV029244-2,"List 33400, invoiced 26720",-19639.2
+price_not_on_list,invoice_lines,INV018706-1,"List 8750, invoiced 7440",-32422.5
+price_not_on_list,invoice_lines,INV008687-5,"List 12050, invoiced 9640",-26510.0
+price_not_on_list,invoice_lines,INV029535-3,"List 33400, invoiced 28390",-10020.0
+price_not_on_list,invoice_lines,INV036538-5,"List 13500, invoiced 14850",71442.0
+price_not_on_list,invoice_lines,INV045737-4,"List 44950, invoiced 35960",-26700.3
+price_not_on_list,invoice_lines,INV007493-4,"List 24150, invoiced 21740",-100713.9
+price_not_on_list,invoice_lines,INV034342-8,"List 31400, invoiced 25120",-37491.6
+price_not_on_list,invoice_lines,INV042111-4,"List 17800, invoiced 19580",92560.0
+price_not_on_list,invoice_lines,INV024888-1,"List 16600, invoiced 18260",55311.2
+price_not_on_list,invoice_lines,INV010971-2,"List 13950, invoiced 11160",-96422.4
+price_not_on_list,invoice_lines,INV013479-2,"List 18150, invoiced 15430",-10553.6
+price_not_on_list,invoice_lines,INV046590-7,"List 25150, invoiced 20120",-49797.0
+price_not_on_list,invoice_lines,INV032090-1,"List 13500, invoiced 14850",9355.5
+price_not_on_list,invoice_lines,INV033434-3,"List 24200, invoiced 21780",-19069.6
+price_not_on_list,invoice_lines,INV024801-3,"List 41400, invoiced 35190",-527818.95
+price_not_on_list,invoice_lines,INV019684-2,"List 8750, invoiced 9620",11310.0
+price_not_on_list,invoice_lines,INV042142-5,"List 59900, invoiced 53910",-87154.5
+price_not_on_list,invoice_lines,INV011849-6,"List 2250, invoiced 2480",20511.4
+price_not_on_list,invoice_lines,INV046343-4,"List 34950, invoiced 38440",54164.8
+price_not_on_list,invoice_lines,INV001447-3,"List 19900, invoiced 15920",-39004.0
+price_not_on_list,invoice_lines,INV037405-5,"List 2900, invoiced 3190",2308.4
+price_not_on_list,invoice_lines,INV003349-8,"List 11400, invoiced 9120",-35568.0
+price_not_on_list,invoice_lines,INV030510-5,"List 9650, invoiced 8200",-28130.0
+price_not_on_list,invoice_lines,INV015002-2,"List 21700, invoiced 23870",41447.0
+price_not_on_list,invoice_lines,INV013421-2,"List 13650, invoiced 15020",96783.65
+price_not_on_list,invoice_lines,INV042793-7,"List 34600, invoiced 27680",-131480.0
+price_not_on_list,invoice_lines,INV014232-3,"List 11550, invoiced 9820",-50170.0
+price_not_on_list,invoice_lines,INV001629-4,"List 24450, invoiced 26900",19502.0
+price_not_on_list,invoice_lines,INV030043-2,"List 8950, invoiced 8060",-77042.85
+price_not_on_list,invoice_lines,INV030059-4,"List 16450, invoiced 18100",20913.75
+price_not_on_list,invoice_lines,INV029080-3,"List 9650, invoiced 8680",-19400.0
+price_not_on_list,invoice_lines,INV029427-5,"List 32950, invoiced 36240",222601.4
+price_not_on_list,invoice_lines,INV006566-1,"List 6500, invoiced 5850",-21235.5
+price_not_on_list,invoice_lines,INV046296-1,"List 40150, invoiced 44160",43668.9
+price_not_on_list,invoice_lines,INV041002-8,"List 22500, invoiced 20250",-130758.75
+price_not_on_list,invoice_lines,INV045691-4,"List 26150, invoiced 22230",-93100.0
+price_not_on_list,invoice_lines,INV022326-6,"List 46450, invoiced 39480",-62416.35
+price_not_on_list,invoice_lines,INV040769-4,"List 2900, invoiced 2460",-13134.0
+price_not_on_list,invoice_lines,INV004929-4,"List 34700, invoiced 29500",-144872.0
+price_not_on_list,invoice_lines,INV048725-4,"List 7150, invoiced 7870",29462.4
+price_not_on_list,invoice_lines,INV014013-6,"List 13050, invoiced 11740",-34662.6
+price_not_on_list,invoice_lines,INV029703-3,"List 6750, invoiced 7430",232951.0
+price_not_on_list,invoice_lines,INV040605-3,"List 27500, invoiced 24750",-37730.0
+price_not_on_list,invoice_lines,INV039231-5,"List 15950, invoiced 14360",-362758.5
+price_not_on_list,invoice_lines,INV029917-7,"List 21550, invoiced 18320",-50904.8
+price_not_on_list,invoice_lines,INV037581-8,"List 10000, invoiced 8500",-36750.0
+price_not_on_list,invoice_lines,INV015571-5,"List 7700, invoiced 6160",-25656.4
+price_not_on_list,invoice_lines,INV049235-1,"List 23000, invoiced 20700",-4554.0
+price_not_on_list,invoice_lines,INV001216-8,"List 9950, invoiced 8960",-29922.75
+price_not_on_list,invoice_lines,INV020551-5,"List 23350, invoiced 19850",-47530.0
+price_not_on_list,invoice_lines,INV026285-6,"List 16600, invoiced 18260",71579.2
+price_not_on_list,invoice_lines,INV040603-1,"List 31950, invoiced 27160",-61958.65
+price_not_on_list,invoice_lines,INV041756-2,"List 2900, invoiced 2610",-4570.4
+price_not_on_list,invoice_lines,INV001446-9,"List 8550, invoiced 9400",47481.0
+price_not_on_list,invoice_lines,INV002673-8,"List 8550, invoiced 6840",-37055.7
+price_not_on_list,invoice_lines,INV037275-4,"List 21950, invoiced 17560",-144145.65
+price_not_on_list,invoice_lines,INV028393-1,"List 21150, invoiced 16920",-87497.55
+price_not_on_list,invoice_lines,INV032323-3,"List 9850, invoiced 8860",-45856.8
+price_not_on_list,invoice_lines,INV033698-1,"List 8550, invoiced 7270",-22579.2
+price_not_on_list,invoice_lines,INV041091-2,"List 34650, invoiced 38120",185575.6
+price_not_on_list,invoice_lines,INV045269-1,"List 19050, invoiced 16190",-14085.5
+price_not_on_list,invoice_lines,INV001647-3,"List 31750, invoiced 28580",-15374.5
+price_not_on_list,invoice_lines,INV005393-6,"List 11050, invoiced 12160",9940.05
+price_not_on_list,invoice_lines,INV020537-2,"List 12000, invoiced 10200",-10422.0
+price_not_on_list,invoice_lines,INV036090-4,"List 43250, invoiced 38920",-29400.7
+price_not_on_list,invoice_lines,INV019236-7,"List 19500, invoiced 15600",-64974.0
+price_not_on_list,invoice_lines,INV016744-2,"List 12000, invoiced 10800",-20400.0
+price_not_on_list,invoice_lines,INV021367-1,"List 26950, invoiced 29650",24178.5
+price_not_on_list,invoice_lines,INV023964-5,"List 20350, invoiced 18320",-67639.6
+price_not_on_list,invoice_lines,INV041417-3,"List 8800, invoiced 9680",163895.6
+price_not_on_list,invoice_lines,INV006941-2,"List 11250, invoiced 12380",26577.6
+price_not_on_list,invoice_lines,INV001214-1,"List 10300, invoiced 8240",-36709.2
+price_not_on_list,invoice_lines,INV029958-3,"List 13450, invoiced 11430",-8080.0
+price_not_on_list,invoice_lines,INV000998-4,"List 24450, invoiced 26900",82050.5
+price_not_on_list,invoice_lines,INV024055-1,"List 12500, invoiced 10620",-12896.8
+price_not_on_list,invoice_lines,INV020308-3,"List 25800, invoiced 28380",12900.0
+price_not_on_list,invoice_lines,INV040460-6,"List 21950, invoiced 19760",-29893.5
+price_not_on_list,invoice_lines,INV028861-5,"List 26550, invoiced 29210",13167.0
+price_not_on_list,invoice_lines,INV046855-3,"List 14050, invoiced 12640",-201630.0
+price_not_on_list,invoice_lines,INV010007-1,"List 33950, invoiced 27160",-108640.0
+price_not_on_list,invoice_lines,INV000196-1,"List 13900, invoiced 11120",-412830.0
+price_not_on_list,invoice_lines,INV013469-2,"List 2400, invoiced 2160",-17730.0
+price_not_on_list,invoice_lines,INV048996-2,"List 8900, invoiced 9790",18409.65
+price_not_on_list,invoice_lines,INV039304-3,"List 44000, invoiced 39600",-17600.0
+price_not_on_list,invoice_lines,INV046593-2,"List 16350, invoiced 13900",-39004.0
+price_not_on_list,invoice_lines,INV032213-3,"List 16750, invoiced 18420",546841.5
+price_not_on_list,invoice_lines,INV001146-2,"List 36850, invoiced 31320",-306915.0
+price_not_on_list,invoice_lines,INV027821-2,"List 2700, invoiced 2300",-7800.0
+price_not_on_list,invoice_lines,INV010351-5,"List 41300, invoiced 35100",-544050.0
+price_not_on_list,invoice_lines,INV047824-4,"List 8900, invoiced 7560",-48836.3
+price_not_on_list,invoice_lines,INV046573-4,"List 8900, invoiced 7120",-35422.0
+price_not_on_list,invoice_lines,INV017251-1,"List 8750, invoiced 7880",-33760.35
+price_not_on_list,invoice_lines,INV009764-5,"List 15450, invoiced 17000",22320.0
+price_not_on_list,invoice_lines,INV005218-2,"List 11400, invoiced 9120",-47401.2
+price_not_on_list,invoice_lines,INV040188-2,"List 13750, invoiced 15130",82993.2
+price_not_on_list,invoice_lines,INV000356-7,"List 5800, invoiced 4930",-22620.0
+price_not_on_list,invoice_lines,INV021618-2,"List 40050, invoiced 36040",-7939.8
+price_not_on_list,invoice_lines,INV041347-2,"List 25850, invoiced 20680",-55163.9
+price_not_on_list,invoice_lines,INV003434-3,"List 28500, invoiced 22800",-11286.0
+price_not_on_list,invoice_lines,INV013180-4,"List 12350, invoiced 13590",8376.2
+price_not_on_list,invoice_lines,INV029587-1,"List 30800, invoiced 27720",-74305.0
+price_not_on_list,invoice_lines,INV013797-5,"List 18150, invoiced 15430",-18659.2
+price_not_on_list,invoice_lines,INV047212-6,"List 54700, invoiced 49230",-283346.0
+price_not_on_list,invoice_lines,INV013616-5,"List 36400, invoiced 32760",-29120.0
+price_not_on_list,invoice_lines,INV039891-6,"List 2900, invoiced 2320",-19589.5
+price_not_on_list,invoice_lines,INV031812-4,"List 21650, invoiced 17320",-112580.0
+price_not_on_list,invoice_lines,INV013065-2,"List 10600, invoiced 11660",8437.6
+price_not_on_list,invoice_lines,INV037939-4,"List 13950, invoiced 12560",-17979.65
+price_not_on_list,invoice_lines,INV007381-6,"List 2050, invoiced 1840",-13718.25
+price_not_on_list,invoice_lines,INV006732-3,"List 19400, invoiced 16490",-25928.1
+price_not_on_list,invoice_lines,INV026887-3,"List 8200, invoiced 6560",-38572.8
+price_not_on_list,invoice_lines,INV001117-3,"List 6250, invoiced 5310",-12765.2
+price_not_on_list,invoice_lines,INV000696-4,"List 11700, invoiced 9360",-65520.0
+price_not_on_list,invoice_lines,INV020536-6,"List 12000, invoiced 13200",40320.0
+price_not_on_list,invoice_lines,INV032417-4,"List 29100, invoiced 23280",-28954.5
+price_not_on_list,invoice_lines,INV014295-6,"List 13200, invoiced 11880",-77101.2
+price_not_on_list,invoice_lines,INV025310-3,"List 16550, invoiced 14070",-29611.2
+price_not_on_list,invoice_lines,INV005355-4,"List 17350, invoiced 19080",47713.4
+price_not_on_list,invoice_lines,INV043229-1,"List 14100, invoiced 11980",-74030.4
+price_not_on_list,invoice_lines,INV028616-5,"List 14500, invoiced 15950",29536.5
+price_not_on_list,invoice_lines,INV047222-1,"List 44950, invoiced 38210",-117073.8
+price_not_on_list,invoice_lines,INV018661-5,"List 30200, invoiced 24160",-650689.2
+price_not_on_list,invoice_lines,INV020968-6,"List 12700, invoiced 10160",-133045.2
+price_not_on_list,invoice_lines,INV011884-1,"List 2250, invoiced 2480",12815.6
+price_not_on_list,invoice_lines,INV033043-5,"List 31400, invoiced 25120",-537379.6
+price_not_on_list,invoice_lines,INV021966-8,"List 16100, invoiced 17710",62548.5
+price_not_on_list,invoice_lines,INV028671-7,"List 17000, invoiced 14450",-30447.0
+price_not_on_list,invoice_lines,INV010961-2,"List 20250, invoiced 18220",-79576.0
+price_not_on_list,invoice_lines,INV009401-5,"List 7050, invoiced 7760",21569.8
+price_not_on_list,invoice_lines,INV026322-9,"List 41400, invoiced 45540",55931.4
+price_not_on_list,invoice_lines,INV043468-3,"List 13900, invoiced 12510",-25485.65
+price_not_on_list,invoice_lines,INV048446-4,"List 7150, invoiced 5720",-11039.6
+price_not_on_list,invoice_lines,INV037134-5,"List 13750, invoiced 15130",35521.2
+price_not_on_list,invoice_lines,INV036486-4,"List 31400, invoiced 34540",34021.9
+price_not_on_list,invoice_lines,INV015891-4,"List 11000, invoiced 9900",-30783.5
+price_not_on_list,invoice_lines,INV040158-1,"List 17050, invoiced 15340",-21785.4
+price_not_on_list,invoice_lines,INV000382-4,"List 19900, invoiced 15920",-84495.4
+price_not_on_list,invoice_lines,INV048562-5,"List 14050, invoiced 12640",-78565.2
+price_not_on_list,invoice_lines,INV026214-2,"List 30100, invoiced 24080",-124523.7
+price_not_on_list,invoice_lines,INV023382-9,"List 9100, invoiced 10010",28246.4
+price_not_on_list,invoice_lines,INV036886-5,"List 25150, invoiced 27670",32432.4
+price_not_on_list,invoice_lines,INV023907-5,"List 19950, invoiced 21940",21671.1
+price_not_on_list,invoice_lines,INV042153-4,"List 12100, invoiced 10280",-72436.0
+price_not_on_list,invoice_lines,INV048880-5,"List 28150, invoiced 23930",-68153.0
+price_not_on_list,invoice_lines,INV044394-12,"List 7100, invoiced 5680",-55167.0
+price_not_on_list,invoice_lines,INV045989-6,"List 23000, invoiced 25300",13524.0
+price_not_on_list,invoice_lines,INV039104-4,"List 34650, invoiced 27720",-258073.2
+price_not_on_list,invoice_lines,INV035108-2,"List 13500, invoiced 12150",-134986.5
+price_not_on_list,invoice_lines,INV043751-4,"List 24900, invoiced 19920",-24651.0
+price_not_on_list,invoice_lines,INV023369-3,"List 46450, invoiced 37160",-154678.5
+price_not_on_list,invoice_lines,INV035698-1,"List 38600, invoiced 30880",-67048.2
+price_not_on_list,invoice_lines,INV021403-12,"List 46450, invoiced 39480",-162923.75
+price_not_on_list,invoice_lines,INV013707-2,"List 14550, invoiced 16010",36135.0
+price_not_on_list,invoice_lines,INV029918-16,"List 13250, invoiced 11920",-79986.2
+price_not_on_list,invoice_lines,INV019006-4,"List 13100, invoiced 11140",-74911.2
+price_not_on_list,invoice_lines,INV036379-1,"List 17350, invoiced 13880",-89942.4
+price_not_on_list,invoice_lines,INV046060-5,"List 8900, invoiced 9790",6074.25
+price_not_on_list,invoice_lines,INV024591-9,"List 24050, invoiced 26460",28775.4
+price_not_on_list,invoice_lines,INV036163-3,"List 21600, invoiced 17280",-51948.0
+price_not_on_list,invoice_lines,INV020788-7,"List 10400, invoiced 11440",31044.0
+price_not_on_list,invoice_lines,INV031962-1,"List 22100, invoiced 18780",-66400.0
+price_not_on_list,invoice_lines,INV038461-2,"List 10000, invoiced 9000",-55860.0
+price_not_on_list,invoice_lines,INV015538-10,"List 7700, invoiced 8470",121352.0
+price_not_on_list,invoice_lines,INV015483-4,"List 21150, invoiced 19040",-35690.65
+price_not_on_list,invoice_lines,INV037723-3,"List 13750, invoiced 11000",-21890.0
+price_not_on_list,invoice_lines,INV004338-6,"List 16550, invoiced 14900",-75141.0
+price_not_on_list,invoice_lines,INV028280-5,"List 13250, invoiced 10600",-220519.75
+price_not_on_list,invoice_lines,INV022276-1,"List 16100, invoiced 13680",-85958.4
+price_not_on_list,invoice_lines,INV023438-1,"List 9100, invoiced 10010",52516.1
+price_not_on_list,invoice_lines,INV020896-6,"List 20450, invoiced 18400",-6150.0
+price_not_on_list,invoice_lines,INV021462-5,"List 14550, invoiced 11640",-59887.8
+price_not_on_list,invoice_lines,INV036584-3,"List 31400, invoiced 26690",-253209.6
+price_not_on_list,invoice_lines,INV018633-6,"List 12150, invoiced 10330",-57239.0
+price_not_on_list,invoice_lines,INV024265-6,"List 20000, invoiced 16000",-170200.0
+price_not_on_list,invoice_lines,INV007533-4,"List 12450, invoiced 10580",-27489.0
+price_not_on_list,invoice_lines,INV048020-8,"List 26800, invoiced 22780",-26873.7
+price_not_on_list,invoice_lines,INV043246-1,"List 24900, invoiced 22410",-9810.6
+price_not_on_list,invoice_lines,INV001021-5,"List 9950, invoiced 7960",-19900.0
+price_not_on_list,invoice_lines,INV039650-2,"List 15750, invoiced 13390",-20709.0
+price_not_on_list,invoice_lines,INV015722-2,"List 8300, invoiced 6640",-6540.4
+price_not_on_list,invoice_lines,INV018504-3,"List 7600, invoiced 6080",-13611.6
+price_not_on_list,invoice_lines,INV008015-3,"List 31050, invoiced 34160",82710.45
+price_not_on_list,invoice_lines,INV015695-3,"List 32500, invoiced 35750",37440.0
+price_not_on_list,invoice_lines,INV011681-4,"List 14200, invoiced 12070",-137757.75
+price_not_on_list,invoice_lines,INV017158-6,"List 38350, invoiced 42180",18958.5
+price_not_on_list,invoice_lines,INV008599-5,"List 41750, invoiced 35490",-55776.6
+price_not_on_list,invoice_lines,INV026312-2,"List 12950, invoiced 11010",-87455.2
+price_not_on_list,invoice_lines,INV011151-11,"List 16900, invoiced 14360",-35204.4
+price_not_on_list,invoice_lines,INV025855-3,"List 41400, invoiced 45540",36514.8
+price_not_on_list,invoice_lines,INV044931-9,"List 14100, invoiced 15510",94441.8
+price_not_on_list,invoice_lines,INV033421-4,"List 14800, invoiced 12580",-43512.0
+price_not_on_list,invoice_lines,INV038466-2,"List 18400, invoiced 20240",5492.4
+price_not_on_list,invoice_lines,INV033139-1,"List 14800, invoiced 11840",-14504.0
+price_not_on_list,invoice_lines,INV043404-7,"List 27850, invoiced 30640",78120.0
+price_not_on_list,invoice_lines,INV034677-1,"List 13050, invoiced 14360",98151.75
+price_not_on_list,invoice_lines,INV000030-5,"List 8550, invoiced 7700",-9303.25
+price_not_on_list,invoice_lines,INV029336-2,"List 21550, invoiced 19400",-30960.0
+price_not_on_list,invoice_lines,INV012757-2,"List 21250, invoiced 19120",-44059.05
+price_not_on_list,invoice_lines,INV046689-2,"List 12200, invoiced 13420",20428.9
+price_not_on_list,invoice_lines,INV014070-2,"List 18500, invoiced 14800",-31801.5
+price_not_on_list,invoice_lines,INV015044-8,"List 11350, invoiced 9650",-21437.0
+price_not_on_list,invoice_lines,INV037014-4,"List 44000, invoiced 48400",94864.0
+price_not_on_list,invoice_lines,INV019100-2,"List 21450, invoiced 17160",-53539.2
+price_not_on_list,invoice_lines,INV009731-5,"List 7050, invoiced 5640",-45782.7
+price_not_on_list,invoice_lines,INV008657-6,"List 11250, invoiced 12380",2260.0
+price_not_on_list,invoice_lines,INV050187-2,"List 19250, invoiced 21180",13307.35
+price_not_on_list,invoice_lines,INV013080-4,"List 19750, invoiced 16790",-23680.0
+price_not_on_list,invoice_lines,INV002676-2,"List 10600, invoiced 9540",-13642.2
+price_not_on_list,invoice_lines,INV001597-1,"List 8550, invoiced 9400",14305.5
+price_not_on_list,invoice_lines,INV041065-6,"List 39300, invoiced 43230",94320.0
+price_not_on_list,invoice_lines,INV025941-4,"List 15050, invoiced 12790",-47482.6
+price_not_on_list,invoice_lines,INV015582-6,"List 7200, invoiced 5760",-62092.8
+price_not_on_list,invoice_lines,INV028364-3,"List 15200, invoiced 12920",-181944.0
+price_not_on_list,invoice_lines,INV047456-2,"List 26150, invoiced 20920",-284093.6
+price_not_on_list,invoice_lines,INV009554-2,"List 7050, invoiced 5640",-47869.5
+price_not_on_list,invoice_lines,INV021783-4,"List 9100, invoiced 7280",-173873.7
+price_not_on_list,invoice_lines,INV000776-5,"List 21550, invoiced 19400",-33196.0
+price_not_on_list,invoice_lines,INV019652-1,"List 13100, invoiced 14410",5213.8
+price_not_on_list,invoice_lines,INV016078-4,"List 14550, invoiced 13100",-14500.0
+price_not_on_list,invoice_lines,INV030151-3,"List 24650, invoiced 19720",-83810.0
+price_not_on_list,invoice_lines,INV043771-2,"List 16150, invoiced 14540",-102009.6
+price_not_on_list,invoice_lines,INV037354-2,"List 21900, invoiced 24090",10840.5
+price_not_on_list,invoice_lines,INV047972-3,"List 54700, invoiced 46500",-221400.0
+price_not_on_list,invoice_lines,INV016461-1,"List 8300, invoiced 6640",-39043.2
+price_not_on_list,invoice_lines,INV005400-2,"List 22200, invoiced 24420",50549.4
+price_not_on_list,invoice_lines,INV046551-6,"List 16350, invoiced 13900",-26276.25
+price_not_on_list,invoice_lines,INV029673-6,"List 17000, invoiced 14450",-59670.0
+price_not_on_list,invoice_lines,INV034799-5,"List 17350, invoiced 14750",-56056.0
+price_not_on_list,invoice_lines,INV024612-4,"List 2700, invoiced 2970",49466.7
+price_not_on_list,invoice_lines,INV036201-1,"List 25150, invoiced 27670",10029.6
+price_not_on_list,invoice_lines,INV044463-9,"List 32300, invoiced 29070",-38566.2
+price_not_on_list,invoice_lines,INV006824-9,"List 6550, invoiced 5570",-48951.0
+price_not_on_list,invoice_lines,INV006260-2,"List 15950, invoiced 12760",-178799.5
+price_not_on_list,invoice_lines,INV029205-4,"List 30800, invoiced 33880",57934.8
+price_not_on_list,invoice_lines,INV024693-1,"List 20650, invoiced 22720",14490.0
+price_not_on_list,invoice_lines,INV038219-1,"List 15050, invoiced 16560",16277.8
+price_not_on_list,invoice_lines,INV023526-2,"List 2650, invoiced 2920",4544.1
+price_not_on_list,invoice_lines,INV027436-3,"List 48000, invoiced 52800",146520.0
+price_not_on_list,invoice_lines,INV003609-6,"List 22450, invoiced 24700",54843.75
+price_not_on_list,invoice_lines,INV048565-4,"List 10250, invoiced 11280",90640.0
+price_not_on_list,invoice_lines,INV029287-7,"List 17750, invoiced 15090",-40857.6
+price_not_on_list,invoice_lines,INV028392-4,"List 21650, invoiced 18400",-121647.5
+price_not_on_list,invoice_lines,INV005625-1,"List 14250, invoiced 11400",-166896.0
+price_not_on_list,invoice_lines,INV016588-1,"List 16400, invoiced 18040",19680.0
+price_not_on_list,invoice_lines,INV024210-4,"List 2650, invoiced 2250",-16984.0
+price_not_on_list,invoice_lines,INV017586-9,"List 8750, invoiced 7440",-36496.6
+price_not_on_list,invoice_lines,INV047324-2,"List 14050, invoiced 11240",-81490.0
+price_not_on_list,invoice_lines,INV023359-3,"List 31150, invoiced 34260",15472.25
+price_not_on_list,invoice_lines,INV023940-2,"List 7900, invoiced 6320",-54194.0
+price_not_on_list,invoice_lines,INV033506-8,"List 33650, invoiced 30280",-45764.6
+price_not_on_list,invoice_lines,INV034264-5,"List 22100, invoiced 17680",-65968.5
+price_not_on_list,invoice_lines,INV036873-6,"List 52600, invoiced 57860",30297.6
+price_not_on_list,invoice_lines,INV021064-6,"List 29050, invoiced 24690",-184166.4
+price_not_on_list,invoice_lines,INV029609-5,"List 17450, invoiced 19200",10500.0
+price_not_on_list,invoice_lines,INV045438-4,"List 16150, invoiced 13730",-30673.5
+price_not_on_list,invoice_lines,INV011387-3,"List 16950, invoiced 18640",34957.65
+price_not_on_list,invoice_lines,INV004751-3,"List 11050, invoiced 12160",21534.0
+price_not_on_list,invoice_lines,INV021695-4,"List 8450, invoiced 7180",-7315.2
+price_not_on_list,invoice_lines,INV043330-2,"List 44500, invoiced 35600",-79699.5
+price_not_on_list,invoice_lines,INV012480-7,"List 33950, invoiced 30560",-26984.4
+price_not_on_list,invoice_lines,INV017859-7,"List 15400, invoiced 13090",-60810.75
+price_not_on_list,invoice_lines,INV046002-2,"List 60500, invoiced 48400",-681774.5
+price_not_on_list,invoice_lines,INV042574-4,"List 12100, invoiced 10890",-36118.5
+price_not_on_list,invoice_lines,INV021595-4,"List 14350, invoiced 15790",51321.6
+price_not_on_list,invoice_lines,INV011926-2,"List 19750, invoiced 17780",-23049.0
+price_not_on_list,invoice_lines,INV003226-13,"List 34700, invoiced 27760",-214307.2
+price_not_on_list,invoice_lines,INV021325-2,"List 12500, invoiced 11250",-7350.0
+price_not_on_list,invoice_lines,INV024263-2,"List 12100, invoiced 10280",-87815.0
+price_not_on_list,invoice_lines,INV024857-3,"List 48000, invoiced 38400",-18816.0
+price_not_on_list,invoice_lines,INV010773-3,"List 24650, invoiced 22180",-85363.2
+price_not_on_list,invoice_lines,INV045521-1,"List 22650, invoiced 18120",-31392.9
+price_not_on_list,invoice_lines,INV025228-2,"List 48000, invoiced 43200",-214920.0
+price_not_on_list,invoice_lines,INV043004-2,"List 17250, invoiced 13800",-56890.5
+price_not_on_list,invoice_lines,INV001708-1,"List 11700, invoiced 10530",-27933.75
+price_not_on_list,invoice_lines,INV012999-7,"List 7200, invoiced 7920",54194.4
+price_not_on_list,invoice_lines,INV013856-7,"List 18150, invoiced 15430",-13192.0
+price_not_on_list,invoice_lines,INV013482-2,"List 32500, invoiced 26000",-82810.0
+price_not_on_list,invoice_lines,INV030561-4,"List 13450, invoiced 14800",61884.0
+price_not_on_list,invoice_lines,INV006261-2,"List 6500, invoiced 5850",-13104.0
+price_not_on_list,invoice_lines,INV011941-3,"List 10600, invoiced 11660",7234.5
+price_not_on_list,invoice_lines,INV032597-2,"List 17800, invoiced 19580",13955.2
+price_not_on_list,invoice_lines,INV004692-2,"List 34700, invoiced 27760",-709892.6
+price_not_on_list,invoice_lines,INV041320-1,"List 51600, invoiced 43860",-121363.2
+price_not_on_list,invoice_lines,INV010971-4,"List 12750, invoiced 10840",-25670.4
+price_not_on_list,invoice_lines,INV017095-5,"List 8750, invoiced 7000",-20370.0
+price_not_on_list,invoice_lines,INV000272-1,"List 19900, invoiced 21890",21561.65
+price_not_on_list,invoice_lines,INV011094-4,"List 7700, invoiced 6540",-21709.4
+price_not_on_list,invoice_lines,INV027406-7,"List 12950, invoiced 14250",22464.0
+price_not_on_list,invoice_lines,INV039533-1,"List 29600, invoiced 23680",-82465.6
+price_not_on_list,invoice_lines,INV000671-1,"List 5400, invoiced 5940",76296.6
+price_not_on_list,invoice_lines,INV046223-5,"List 16350, invoiced 13900",-123075.75
+price_not_on_list,invoice_lines,INV033154-3,"List 16250, invoiced 13810",-117120.0
+price_not_on_list,invoice_lines,INV047901-7,"List 22400, invoiced 24640",64512.0
+price_not_on_list,invoice_lines,INV018827-5,"List 19600, invoiced 17640",-82594.4
+price_not_on_list,invoice_lines,INV035171-2,"List 52600, invoiced 47340",-15464.4
+price_not_on_list,invoice_lines,INV038317-3,"List 13750, invoiced 11000",-68406.25
+price_not_on_list,invoice_lines,INV038229-4,"List 18400, invoiced 14720",-33120.0
+price_not_on_list,invoice_lines,INV011229-1,"List 24650, invoiced 27120",75038.6
+price_not_on_list,invoice_lines,INV020874-8,"List 8100, invoiced 6880",-49959.0
+price_not_on_list,invoice_lines,INV023254-2,"List 40050, invoiced 44060",23699.1
+price_not_on_list,invoice_lines,INV029592-3,"List 15900, invoiced 12720",-153435.0
+price_not_on_list,invoice_lines,INV039354-3,"List 10000, invoiced 8500",-31027.5
+price_not_on_list,invoice_lines,INV023976-9,"List 48700, invoiced 43830",-170060.4
+price_not_on_list,invoice_lines,INV031570-1,"List 17000, invoiced 13600",-36652.0
+price_not_on_list,invoice_lines,INV045150-4,"List 22200, invoiced 17760",-114996.0
+price_not_on_list,invoice_lines,INV019102-5,"List 14400, invoiced 11520",-73382.4
+price_not_on_list,invoice_lines,INV026722-2,"List 27850, invoiced 23670",-33105.6
+price_not_on_list,invoice_lines,INV012558-6,"List 45700, invoiced 50270",26871.6
+price_not_on_list,invoice_lines,INV010427-1,"List 14500, invoiced 12320",-10900.0
+price_not_on_list,invoice_lines,INV047487-9,"List 10250, invoiced 9220",-11046.75
+price_not_on_list,invoice_lines,INV043894-8,"List 14100, invoiced 11980",-51675.0
+price_not_on_list,invoice_lines,INV020686-5,"List 16050, invoiced 12840",-90297.3
+price_not_on_list,invoice_lines,INV044271-3,"List 2900, invoiced 2610",-15671.6
+price_not_on_list,invoice_lines,INV026537-4,"List 37000, invoiced 40700",22200.0
+price_not_on_list,invoice_lines,INV005358-3,"List 11950, invoiced 10160",-57280.0
+price_not_on_list,invoice_lines,INV042129-11,"List 39750, invoiced 31800",-78307.5
+price_not_on_list,invoice_lines,INV003506-6,"List 11050, invoiced 9940",-25402.35
+price_not_on_list,invoice_lines,INV048492-5,"List 15400, invoiced 13090",-41372.1
+price_not_on_list,invoice_lines,INV034476-1,"List 9850, invoiced 7880",-96047.35
+price_not_on_list,invoice_lines,INV000781-3,"List 24450, invoiced 20780",-303655.8
+price_not_on_list,invoice_lines,INV031543-2,"List 13250, invoiced 11920",-77479.15
+price_not_on_list,invoice_lines,INV014721-3,"List 13650, invoiced 12280",-5480.0
+price_not_on_list,invoice_lines,INV039074-1,"List 29600, invoiced 26640",-37133.2
+price_not_on_list,invoice_lines,INV010170-1,"List 45700, invoiced 50270",94050.6
+price_not_on_list,invoice_lines,INV047085-2,"List 18800, invoiced 16920",-16750.8
+price_not_on_list,invoice_lines,INV014932-6,"List 13650, invoiced 15020",17186.65
+price_not_on_list,invoice_lines,INV012679-8,"List 45700, invoiced 38840",-13582.8
+price_not_on_list,invoice_lines,INV015924-8,"List 7700, invoiced 6930",-13582.8
+price_not_on_list,invoice_lines,INV023340-2,"List 12500, invoiced 10620",-74382.2
+price_not_on_list,invoice_lines,INV035949-4,"List 9850, invoiced 10840",33491.7
+price_not_on_list,invoice_lines,INV042704-6,"List 17850, invoiced 19640",76164.5
+price_not_on_list,invoice_lines,INV047674-1,"List 14250, invoiced 11400",-28072.5
+price_not_on_list,invoice_lines,INV015428-5,"List 7700, invoiced 6930",-11950.4
+price_not_on_list,invoice_lines,INV018740-2,"List 15350, invoiced 12280",-36103.2
+price_not_on_list,invoice_lines,INV014189-3,"List 14550, invoiced 12370",-34008.0
+price_not_on_list,invoice_lines,INV013300-7,"List 28300, invoiced 31130",116822.4
+price_not_on_list,invoice_lines,INV015690-3,"List 18150, invoiced 14520",-14302.2
+price_not_on_list,invoice_lines,INV034883-1,"List 17800, invoiced 15130",-96120.0
+price_not_on_list,invoice_lines,INV007384-1,"List 6150, invoiced 5540",-48351.65
+price_not_on_list,invoice_lines,INV009042-4,"List 15850, invoiced 12680",-69042.6
+price_not_on_list,invoice_lines,INV015042-2,"List 11350, invoiced 9080",-27103.8
+price_not_on_list,invoice_lines,INV022726-10,"List 10900, invoiced 8720",-132533.1
+price_not_on_list,invoice_lines,INV016025-4,"List 7700, invoiced 6540",-106314.0
+price_not_on_list,invoice_lines,INV030677-1,"List 2800, invoiced 2520",-108108.0
+price_not_on_list,invoice_lines,INV000342-1,"List 8550, invoiced 9400",13328.0
+price_not_on_list,invoice_lines,INV047211-5,"List 40150, invoiced 32120",-127837.6
+price_not_on_list,invoice_lines,INV038547-3,"List 25550, invoiced 21720",-26541.9
+price_not_on_list,invoice_lines,INV044431-2,"List 8800, invoiced 7920",-33290.4
+price_not_on_list,invoice_lines,INV008430-1,"List 7050, invoiced 5640",-10941.6
+price_not_on_list,invoice_lines,INV047143-1,"List 52150, invoiced 57370",83520.0
+price_not_on_list,invoice_lines,INV013658-2,"List 13200, invoiced 11880",-93251.4
+price_not_on_list,invoice_lines,INV022704-6,"List 16000, invoiced 14400",-7960.0
+price_not_on_list,invoice_lines,INV013749-6,"List 13200, invoiced 10560",-119618.4
+price_not_on_list,invoice_lines,INV032378-6,"List 15700, invoiced 17270",95456.0
+price_not_on_list,invoice_lines,INV002232-2,"List 11250, invoiced 10120",-44940.1
+billed_more_than_ordered,invoice_lines,INV017511-4,"Ordered 8, invoiced 10",31939.5
+billed_more_than_ordered,invoice_lines,INV045769-4,"Ordered 70, invoiced 87",150543.5
+billed_more_than_ordered,invoice_lines,INV032535-7,"Ordered 6, invoiced 7",30144.0
+billed_more_than_ordered,invoice_lines,INV032092-3,"Ordered 72, invoiced 90",329670.0
+billed_more_than_ordered,invoice_lines,INV024259-4,"Ordered 11, invoiced 13",102949.0
+billed_more_than_ordered,invoice_lines,INV009519-3,"Ordered 45, invoiced 56",65620.5
+billed_more_than_ordered,invoice_lines,INV033182-4,"Ordered 6, invoiced 7",34050.0
+billed_more_than_ordered,invoice_lines,INV026092-2,"Ordered 74, invoiced 92",268191.0
+billed_more_than_ordered,invoice_lines,INV016246-3,"Ordered 2, invoiced 3",24377.5
+billed_more_than_ordered,invoice_lines,INV003741-2,"Ordered 6, invoiced 7",14527.0
+billed_more_than_ordered,invoice_lines,INV038904-2,"Ordered 16, invoiced 20",98112.0
+billed_more_than_ordered,invoice_lines,INV018568-3,"Ordered 13, invoiced 16",22230.0
+billed_more_than_ordered,invoice_lines,INV007880-5,"Ordered 64, invoiced 80",98400.0
+billed_more_than_ordered,invoice_lines,INV001647-2,"Ordered 13, invoiced 16",48451.5
+billed_more_than_ordered,invoice_lines,INV017886-3,"Ordered 7, invoiced 8",11640.0
+billed_more_than_ordered,invoice_lines,INV016121-3,"Ordered 12, invoiced 15",7128.0
+billed_more_than_ordered,invoice_lines,INV027684-6,"Ordered 34, invoiced 42",120046.0
+billed_more_than_ordered,invoice_lines,INV023268-9,"Ordered 66, invoiced 82",229600.0
+billed_more_than_ordered,invoice_lines,INV045998-6,"Ordered 32, invoiced 40",261200.0
+billed_more_than_ordered,invoice_lines,INV031900-7,"Ordered 35, invoiced 43",69810.0
+billed_more_than_ordered,invoice_lines,INV044628-4,"Ordered 38, invoiced 47",25317.0
+billed_more_than_ordered,invoice_lines,INV029373-1,"Ordered 11, invoiced 13",111247.5
+billed_more_than_ordered,invoice_lines,INV028677-1,"Ordered 8, invoiced 10",46689.0
+billed_more_than_ordered,invoice_lines,INV008954-6,"Ordered 16, invoiced 20",147980.0
+billed_more_than_ordered,invoice_lines,INV038204-1,"Ordered 77, invoiced 96",292443.25
+billed_more_than_ordered,invoice_lines,INV009466-1,"Ordered 5, invoiced 6",9554.5
+billed_more_than_ordered,invoice_lines,INV031613-2,"Ordered 54, invoiced 67",166221.25
+billed_more_than_ordered,invoice_lines,INV038401-6,"Ordered 14, invoiced 17",64032.75
+billed_more_than_ordered,invoice_lines,INV048577-1,"Ordered 6, invoiced 7",17689.0
+billed_more_than_ordered,invoice_lines,INV015924-11,"Ordered 5, invoiced 6",27734.0
+billed_more_than_ordered,invoice_lines,INV041776-7,"Ordered 77, invoiced 96",300019.5
+billed_more_than_ordered,invoice_lines,INV020194-4,"Ordered 26, invoiced 32",256032.0
+billed_more_than_ordered,invoice_lines,INV038348-3,"Ordered 61, invoiced 76",129037.5
+billed_more_than_ordered,invoice_lines,INV030135-2,"Ordered 3, invoiced 4",21650.0
+billed_more_than_ordered,invoice_lines,INV024866-6,"Ordered 18, invoiced 22",42975.0
+billed_more_than_ordered,invoice_lines,INV042000-7,"Ordered 22, invoiced 27",125372.5
+billed_more_than_ordered,invoice_lines,INV010816-1,"Ordered 10, invoiced 12",39105.0
+billed_more_than_ordered,invoice_lines,INV017782-3,"Ordered 46, invoiced 57",88209.0
+billed_more_than_ordered,invoice_lines,INV037064-11,"Ordered 45, invoiced 56",125534.75
+billed_more_than_ordered,invoice_lines,INV008063-3,"Ordered 5, invoiced 6",6909.0
+billed_more_than_ordered,invoice_lines,INV049426-1,"Ordered 29, invoiced 36",181972.0
+billed_more_than_ordered,invoice_lines,INV008167-4,"Ordered 3, invoiced 4",6550.0
+billed_more_than_ordered,invoice_lines,INV007727-6,"Ordered 21, invoiced 26",59520.0
+billed_more_than_ordered,invoice_lines,INV013883-7,"Ordered 20, invoiced 25",73000.0
+billed_more_than_ordered,invoice_lines,INV000834-5,"Ordered 4, invoiced 5",13413.5
+billed_more_than_ordered,invoice_lines,INV004561-4,"Ordered 15, invoiced 18",32984.25
+billed_more_than_ordered,invoice_lines,INV010769-2,"Ordered 42, invoiced 52",169000.0
+billed_more_than_ordered,invoice_lines,INV030400-3,"Ordered 57, invoiced 71",125300.0
+billed_more_than_ordered,invoice_lines,INV048886-10,"Ordered 15, invoiced 18",124062.0
+billed_more_than_ordered,invoice_lines,INV016915-6,"Ordered 59, invoiced 73",405363.0
+billed_more_than_ordered,invoice_lines,INV015428-6,"Ordered 29, invoiced 36",123238.5
+billed_more_than_ordered,invoice_lines,INV034226-4,"Ordered 20, invoiced 25",216250.0
+billed_more_than_ordered,invoice_lines,INV023872-1,"Ordered 3, invoiced 4",31150.0
+billed_more_than_ordered,invoice_lines,INV000663-5,"Ordered 18, invoiced 22",33858.0
+billed_more_than_ordered,invoice_lines,INV044316-5,"Ordered 4, invoiced 5",15870.25
+billed_more_than_ordered,invoice_lines,INV013181-2,"Ordered 27, invoiced 33",81490.5
+billed_more_than_ordered,invoice_lines,INV034013-5,"Ordered 21, invoiced 26",83280.0
+billed_more_than_ordered,invoice_lines,INV007938-6,"Ordered 27, invoiced 33",107115.0
+billed_more_than_ordered,invoice_lines,INV031293-6,"Ordered 29, invoiced 36",60457.25
+billed_more_than_ordered,invoice_lines,INV035635-3,"Ordered 42, invoiced 52",174440.0
+billed_more_than_ordered,invoice_lines,INV016233-8,"Ordered 11, invoiced 13",29054.0
+billed_more_than_ordered,invoice_lines,INV047224-5,"Ordered 28, invoiced 35",118137.25
+billed_more_than_ordered,invoice_lines,INV013396-5,"Ordered 18, invoiced 22",54426.0
+billed_more_than_ordered,invoice_lines,INV002327-4,"Ordered 41, invoiced 51",100940.0
+billed_more_than_ordered,invoice_lines,INV007247-2,"Ordered 22, invoiced 27",60881.25
+billed_more_than_ordered,invoice_lines,INV027748-1,"Ordered 9, invoiced 11",32536.0
+billed_more_than_ordered,invoice_lines,INV004579-2,"Ordered 9, invoiced 11",32107.0
+billed_more_than_ordered,invoice_lines,INV049423-3,"Ordered 18, invoiced 22",89700.0
+billed_more_than_ordered,invoice_lines,INV040043-1,"Ordered 12, invoiced 15",35670.75
+billed_more_than_ordered,invoice_lines,INV017520-2,"Ordered 2, invoiced 3",27153.75
+billed_more_than_ordered,invoice_lines,INV020775-2,"Ordered 6, invoiced 7",12838.0
+billed_more_than_ordered,invoice_lines,INV032497-4,"Ordered 13, invoiced 16",65670.0
+billed_more_than_ordered,invoice_lines,INV031052-5,"Ordered 22, invoiced 27",149380.0
+billed_more_than_ordered,invoice_lines,INV021415-3,"Ordered 11, invoiced 13",30100.0
+billed_more_than_ordered,invoice_lines,INV020594-6,"Ordered 15, invoiced 18",43659.0
+billed_more_than_ordered,invoice_lines,INV015321-6,"Ordered 31, invoiced 38",56938.0
+billed_more_than_ordered,invoice_lines,INV045369-1,"Ordered 4, invoiced 5",27050.0
+billed_more_than_ordered,invoice_lines,INV002838-10,"Ordered 62, invoiced 77",297750.0
+billed_more_than_ordered,invoice_lines,INV024552-8,"Ordered 5, invoiced 6",39744.0
+billed_more_than_ordered,invoice_lines,INV034750-2,"Ordered 13, invoiced 16",52050.0
+billed_more_than_ordered,invoice_lines,INV044352-3,"Ordered 7, invoiced 8",18025.5
+billed_more_than_ordered,invoice_lines,INV025922-5,"Ordered 37, invoiced 46",58806.0
+billed_more_than_ordered,invoice_lines,INV043656-1,"Ordered 13, invoiced 16",96900.0
+billed_more_than_ordered,invoice_lines,INV044181-2,"Ordered 38, invoiced 47",25969.5
+billed_more_than_ordered,invoice_lines,INV016217-4,"Ordered 25, invoiced 31",41472.0
+billed_more_than_ordered,invoice_lines,INV013300-4,"Ordered 96, invoiced 120",261504.0
+billed_more_than_ordered,invoice_lines,INV009241-2,"Ordered 31, invoiced 38",85842.75
+billed_more_than_ordered,invoice_lines,INV033069-3,"Ordered 8, invoiced 10",67419.0
+billed_more_than_ordered,invoice_lines,INV016018-5,"Ordered 4, invoiced 5",17424.0
+billed_more_than_ordered,invoice_lines,INV046382-1,"Ordered 95, invoiced 118",202653.0
+billed_more_than_ordered,invoice_lines,INV045290-1,"Ordered 16, invoiced 20",39788.0
+billed_more_than_ordered,invoice_lines,INV036354-6,"Ordered 3, invoiced 4",43250.0
+billed_more_than_ordered,invoice_lines,INV008818-6,"Ordered 8, invoiced 10",25837.5
+billed_more_than_ordered,invoice_lines,INV045859-3,"Ordered 28, invoiced 35",129360.0
+billed_more_than_ordered,invoice_lines,INV030810-1,"Ordered 20, invoiced 25",123840.0
+billed_more_than_ordered,invoice_lines,INV024224-2,"Ordered 58, invoiced 72",425197.5
+billed_more_than_ordered,invoice_lines,INV046854-5,"Ordered 58, invoiced 72",295907.5
+billed_more_than_ordered,invoice_lines,INV020413-4,"Ordered 8, invoiced 10",46700.0
+billed_more_than_ordered,invoice_lines,INV042956-9,"Ordered 55, invoiced 68",210587.0
+billed_more_than_ordered,invoice_lines,INV010008-3,"Ordered 10, invoiced 12",38710.0
+billed_more_than_ordered,invoice_lines,INV006206-4,"Ordered 15, invoiced 18",35073.75
+billed_more_than_ordered,invoice_lines,INV006484-3,"Ordered 1, invoiced 2",8811.0
+billed_more_than_ordered,invoice_lines,INV015095-1,"Ordered 2, invoiced 3",17877.75
+billed_more_than_ordered,invoice_lines,INV032959-7,"Ordered 8, invoiced 10",61858.0
+billed_more_than_ordered,invoice_lines,INV005762-3,"Ordered 37, invoiced 46",100473.75
+billed_more_than_ordered,invoice_lines,INV011330-6,"Ordered 21, invoiced 26",50737.5
+billed_more_than_ordered,invoice_lines,INV003518-4,"Ordered 19, invoiced 23",7252.0
+billed_more_than_ordered,invoice_lines,INV023210-8,"Ordered 11, invoiced 13",33785.5
+billed_more_than_ordered,invoice_lines,INV026187-4,"Ordered 58, invoiced 72",245322.0
+billed_more_than_ordered,invoice_lines,INV004526-5,"Ordered 23, invoiced 28",79440.0
+billed_more_than_ordered,invoice_lines,INV020594-7,"Ordered 32, invoiced 40",120736.0
+billed_more_than_ordered,invoice_lines,INV047043-1,"Ordered 9, invoiced 11",32373.0
+billed_more_than_ordered,invoice_lines,INV004227-6,"Ordered 30, invoiced 37",40656.0
+billed_more_than_ordered,invoice_lines,INV022006-9,"Ordered 59, invoiced 73",724416.0
+billed_more_than_ordered,invoice_lines,INV013927-1,"Ordered 8, invoiced 10",22700.0
+billed_more_than_ordered,invoice_lines,INV020943-7,"Ordered 11, invoiced 13",104566.0
+billed_more_than_ordered,invoice_lines,INV032137-1,"Ordered 13, invoiced 16",74695.5
+billed_more_than_ordered,invoice_lines,INV022761-2,"Ordered 10, invoiced 12",26441.0
+billed_more_than_ordered,invoice_lines,INV048627-14,"Ordered 16, invoiced 20",105056.0
+billed_more_than_ordered,invoice_lines,INV036699-4,"Ordered 41, invoiced 51",205802.5
+billed_more_than_ordered,invoice_lines,INV014193-5,"Ordered 24, invoiced 30",84972.0
+billed_more_than_ordered,invoice_lines,INV001115-3,"Ordered 9, invoiced 11",14602.0
+billed_more_than_ordered,invoice_lines,INV009590-1,"Ordered 4, invoiced 5",41750.0
+billed_more_than_ordered,invoice_lines,INV022446-8,"Ordered 46, invoiced 57",367688.75
+billed_more_than_ordered,invoice_lines,INV044785-7,"Ordered 4, invoiced 5",34600.0
+billed_more_than_ordered,invoice_lines,INV004143-5,"Ordered 26, invoiced 32",134700.0
+billed_more_than_ordered,invoice_lines,INV040876-7,"Ordered 15, invoiced 18",117900.0
+billed_more_than_ordered,invoice_lines,INV002697-3,"Ordered 25, invoiced 31",59103.0
+billed_more_than_ordered,invoice_lines,INV019802-5,"Ordered 14, invoiced 17",57624.0
+billed_more_than_ordered,invoice_lines,INV017397-3,"Ordered 15, invoiced 18",35820.0
+billed_more_than_ordered,invoice_lines,INV005286-2,"Ordered 18, invoiced 22",25480.0
+billed_more_than_ordered,invoice_lines,INV002811-2,"Ordered 57, invoiced 71",87062.5
+billed_more_than_ordered,invoice_lines,INV032696-3,"Ordered 8, invoiced 10",112326.0
+billed_more_than_ordered,invoice_lines,INV045556-2,"Ordered 4, invoiced 5",38955.0
+billed_more_than_ordered,invoice_lines,INV003068-1,"Ordered 6, invoiced 7",14107.5
+billed_more_than_ordered,invoice_lines,INV044433-5,"Ordered 372, invoiced 465",1260382.5
+billed_more_than_ordered,invoice_lines,INV049586-2,"Ordered 4, invoiced 5",22176.0
+billed_more_than_ordered,invoice_lines,INV024974-2,"Ordered 10, invoiced 12",96000.0
+billed_more_than_ordered,invoice_lines,INV017364-2,"Ordered 56, invoiced 70",261397.5
+billed_more_than_ordered,invoice_lines,INV034753-6,"Ordered 22, invoiced 27",130516.25
+billed_more_than_ordered,invoice_lines,INV010564-5,"Ordered 12, invoiced 15",38058.75
+billed_more_than_ordered,invoice_lines,INV042354-5,"Ordered 109, invoiced 136",460262.25
+billed_more_than_ordered,invoice_lines,INV036255-1,"Ordered 23, invoiced 28",88237.5
+billed_more_than_ordered,invoice_lines,INV023472-2,"Ordered 12, invoiced 15",37500.0
+billed_more_than_ordered,invoice_lines,INV043951-1,"Ordered 59, invoiced 73",689892.0
+billed_more_than_ordered,invoice_lines,INV023626-5,"Ordered 31, invoiced 38",106960.0
+billed_more_than_ordered,invoice_lines,INV020629-4,"Ordered 28, invoiced 35",81480.0
+billed_more_than_ordered,invoice_lines,INV037812-4,"Ordered 15, invoiced 18",130680.0
+billed_more_than_ordered,invoice_lines,INV014189-1,"Ordered 18, invoiced 22",32370.0
+billed_more_than_ordered,invoice_lines,INV047797-3,"Ordered 23, invoiced 28",69196.25
+vat_missing,invoice_lines,INV042914-3,Taxable product billed with no VAT,100227.68
+vat_missing,invoice_lines,INV018621-2,Taxable product billed with no VAT,15927.45
+vat_missing,invoice_lines,INV025821-2,Taxable product billed with no VAT,3075.0
+vat_missing,invoice_lines,INV042991-2,Taxable product billed with no VAT,19510.39
+vat_missing,invoice_lines,INV002451-3,Taxable product billed with no VAT,20790.53
+vat_missing,invoice_lines,INV026550-1,Taxable product billed with no VAT,12845.25
+vat_missing,invoice_lines,INV041382-10,Taxable product billed with no VAT,6067.35
+vat_missing,invoice_lines,INV018638-7,Taxable product billed with no VAT,74376.0
+vat_missing,invoice_lines,INV020092-5,Taxable product billed with no VAT,9507.71
+vat_missing,invoice_lines,INV011511-2,Taxable product billed with no VAT,6681.15
+vat_missing,invoice_lines,INV043808-6,Taxable product billed with no VAT,27175.5
+vat_missing,invoice_lines,INV031317-9,Taxable product billed with no VAT,15213.15
+vat_missing,invoice_lines,INV033148-1,Taxable product billed with no VAT,14469.98
+vat_missing,invoice_lines,INV018233-8,Taxable product billed with no VAT,12067.48
+vat_missing,invoice_lines,INV016347-13,Taxable product billed with no VAT,24684.08
+vat_missing,invoice_lines,INV039932-1,Taxable product billed with no VAT,20851.2
+vat_missing,invoice_lines,INV021666-3,Taxable product billed with no VAT,71725.82
+vat_missing,invoice_lines,INV000623-1,Taxable product billed with no VAT,10944.45
+vat_missing,invoice_lines,INV040676-1,Taxable product billed with no VAT,107835.13
+vat_missing,invoice_lines,INV041627-4,Taxable product billed with no VAT,3445.2
+vat_missing,invoice_lines,INV029452-3,Taxable product billed with no VAT,5688.38
+vat_missing,invoice_lines,INV016467-2,Taxable product billed with no VAT,67920.0
+vat_missing,invoice_lines,INV008835-5,Taxable product billed with no VAT,3520.8
+vat_missing,invoice_lines,INV020064-6,Taxable product billed with no VAT,13201.65
+vat_missing,invoice_lines,INV043309-1,Taxable product billed with no VAT,99918.0
+vat_missing,invoice_lines,INV008385-3,Taxable product billed with no VAT,17541.56
+vat_missing,invoice_lines,INV026449-2,Taxable product billed with no VAT,3291.13
+vat_missing,invoice_lines,INV023981-1,Taxable product billed with no VAT,20872.5
+vat_missing,invoice_lines,INV037185-5,Taxable product billed with no VAT,21439.69
+vat_missing,invoice_lines,INV002637-2,Taxable product billed with no VAT,34063.76
+vat_missing,invoice_lines,INV026999-1,Taxable product billed with no VAT,50061.38
+vat_missing,invoice_lines,INV034434-5,Taxable product billed with no VAT,193907.1
+vat_missing,invoice_lines,INV040838-7,Taxable product billed with no VAT,25276.65
+vat_missing,invoice_lines,INV030235-3,Taxable product billed with no VAT,16038.75
+vat_missing,invoice_lines,INV004099-5,Taxable product billed with no VAT,11452.5
+vat_missing,invoice_lines,INV019901-3,Taxable product billed with no VAT,13505.63
+vat_missing,invoice_lines,INV039589-5,Taxable product billed with no VAT,6233.91
+vat_missing,invoice_lines,INV036697-5,Taxable product billed with no VAT,37173.26
+vat_missing,invoice_lines,INV026562-1,Taxable product billed with no VAT,25185.94
+vat_missing,invoice_lines,INV045939-1,Taxable product billed with no VAT,224507.25
+vat_missing,invoice_lines,INV033591-1,Taxable product billed with no VAT,32534.78
+vat_missing,invoice_lines,INV046749-2,Taxable product billed with no VAT,11608.99
+vat_missing,invoice_lines,INV047006-3,Taxable product billed with no VAT,31598.93
+vat_missing,invoice_lines,INV000245-6,Taxable product billed with no VAT,41976.56
+vat_missing,invoice_lines,INV050083-2,Taxable product billed with no VAT,85565.72
+vat_missing,invoice_lines,INV014827-5,Taxable product billed with no VAT,47065.61
+vat_missing,invoice_lines,INV000559-1,Taxable product billed with no VAT,11051.7
+vat_missing,invoice_lines,INV001704-4,Taxable product billed with no VAT,1587.6
+vat_missing,invoice_lines,INV022298-8,Taxable product billed with no VAT,68737.5
+vat_missing,invoice_lines,INV040795-1,Taxable product billed with no VAT,25416.0
+vat_missing,invoice_lines,INV001224-5,Taxable product billed with no VAT,18154.13
+vat_missing,invoice_lines,INV042678-3,Taxable product billed with no VAT,17995.95
+vat_missing,invoice_lines,INV032556-3,Taxable product billed with no VAT,45922.5
+vat_missing,invoice_lines,INV047803-2,Taxable product billed with no VAT,5242.5
+vat_missing,invoice_lines,INV026327-2,Taxable product billed with no VAT,5559.09
+vat_missing,invoice_lines,INV016070-1,Taxable product billed with no VAT,7978.5
+vat_missing,invoice_lines,INV008189-1,Taxable product billed with no VAT,4860.98
+vat_missing,invoice_lines,INV035430-4,Taxable product billed with no VAT,20581.58
+vat_missing,invoice_lines,INV008138-9,Taxable product billed with no VAT,88170.47
+vat_missing,invoice_lines,INV034128-4,Taxable product billed with no VAT,24616.8
+vat_missing,invoice_lines,INV029017-2,Taxable product billed with no VAT,7881.64
+vat_missing,invoice_lines,INV044610-4,Taxable product billed with no VAT,11412.23
+vat_missing,invoice_lines,INV008569-4,Taxable product billed with no VAT,7566.81
+vat_missing,invoice_lines,INV031033-4,Taxable product billed with no VAT,55584.0
+vat_missing,invoice_lines,INV000102-7,Taxable product billed with no VAT,28125.0
+vat_missing,invoice_lines,INV030754-1,Taxable product billed with no VAT,9689.63
+vat_missing,invoice_lines,INV045270-5,Taxable product billed with no VAT,52214.4
+vat_missing,invoice_lines,INV047649-1,Taxable product billed with no VAT,30938.85
+vat_missing,invoice_lines,INV037137-3,Taxable product billed with no VAT,134982.79
+vat_missing,invoice_lines,INV032004-4,Taxable product billed with no VAT,3198.98
+vat_missing,invoice_lines,INV016160-4,Taxable product billed with no VAT,32534.78
+vat_missing,invoice_lines,INV035893-8,Taxable product billed with no VAT,140169.6
+vat_missing,invoice_lines,INV043515-7,Taxable product billed with no VAT,19290.56
+vat_missing,invoice_lines,INV029203-2,Taxable product billed with no VAT,11589.08
+vat_missing,invoice_lines,INV047812-4,Taxable product billed with no VAT,193683.6
+vat_missing,invoice_lines,INV010714-5,Taxable product billed with no VAT,10003.5
+vat_missing,invoice_lines,INV029874-9,Taxable product billed with no VAT,122422.31
+vat_missing,invoice_lines,INV027034-5,Taxable product billed with no VAT,10335.49
+vat_missing,invoice_lines,INV001465-3,Taxable product billed with no VAT,12870.0
+vat_missing,invoice_lines,INV034995-3,Taxable product billed with no VAT,46610.78
+vat_missing,invoice_lines,INV020974-1,Taxable product billed with no VAT,88140.26
+vat_missing,invoice_lines,INV043629-4,Taxable product billed with no VAT,201929.93
+vat_missing,invoice_lines,INV049385-2,Taxable product billed with no VAT,12075.0
+vat_missing,invoice_lines,INV016972-1,Taxable product billed with no VAT,31141.95
+vat_missing,invoice_lines,INV015674-4,Taxable product billed with no VAT,21017.7
+vat_missing,invoice_lines,INV033566-4,Taxable product billed with no VAT,45100.8
+vat_missing,invoice_lines,INV046387-1,Taxable product billed with no VAT,36737.89
+vat_missing,invoice_lines,INV030021-2,Taxable product billed with no VAT,41662.97
+vat_missing,invoice_lines,INV013059-5,Taxable product billed with no VAT,44871.75
+vat_missing,invoice_lines,INV032204-2,Taxable product billed with no VAT,3768.75
+vat_missing,invoice_lines,INV033280-2,Taxable product billed with no VAT,10074.38
+vat_missing,invoice_lines,INV001779-2,Taxable product billed with no VAT,10135.13
+vat_missing,invoice_lines,INV018086-5,Taxable product billed with no VAT,19271.91
+vat_missing,invoice_lines,INV020745-4,Taxable product billed with no VAT,14427.79
+vat_missing,invoice_lines,INV032920-6,Taxable product billed with no VAT,290679.3
+vat_missing,invoice_lines,INV004779-2,Taxable product billed with no VAT,29370.0
+vat_missing,invoice_lines,INV019294-7,Taxable product billed with no VAT,22050.0
+vat_missing,invoice_lines,INV026911-6,Taxable product billed with no VAT,62499.94
+vat_missing,invoice_lines,INV007532-6,Taxable product billed with no VAT,5966.27
+vat_missing,invoice_lines,INV014291-7,Taxable product billed with no VAT,380025.84
+vat_missing,invoice_lines,INV004113-5,Taxable product billed with no VAT,189777.6
+vat_missing,invoice_lines,INV043135-5,Taxable product billed with no VAT,40812.24
+vat_missing,invoice_lines,INV010007-6,Taxable product billed with no VAT,12420.0
+vat_missing,invoice_lines,INV035545-1,Taxable product billed with no VAT,17353.24
+vat_missing,invoice_lines,INV018423-5,Taxable product billed with no VAT,68774.4
+vat_missing,invoice_lines,INV031761-1,Taxable product billed with no VAT,10312.95
+vat_missing,invoice_lines,INV012188-2,Taxable product billed with no VAT,52052.1
+vat_missing,invoice_lines,INV027052-3,Taxable product billed with no VAT,4410.45
+vat_missing,invoice_lines,INV010631-1,Taxable product billed with no VAT,75896.44
+vat_missing,invoice_lines,INV043714-4,Taxable product billed with no VAT,158410.8
+vat_missing,invoice_lines,INV019297-2,Taxable product billed with no VAT,21308.44
+vat_missing,invoice_lines,INV031143-1,Taxable product billed with no VAT,7092.75
+vat_missing,invoice_lines,INV024766-1,Taxable product billed with no VAT,19370.98
+vat_missing,invoice_lines,INV017280-5,Taxable product billed with no VAT,4320.0
+vat_missing,invoice_lines,INV022083-1,Taxable product billed with no VAT,28051.2
+vat_missing,invoice_lines,INV034141-8,Taxable product billed with no VAT,79744.28
+vat_missing,invoice_lines,INV004512-5,Taxable product billed with no VAT,35409.0
+vat_missing,invoice_lines,INV038506-5,Taxable product billed with no VAT,18668.21
+vat_missing,invoice_lines,INV015798-3,Taxable product billed with no VAT,8532.56
+vat_missing,invoice_lines,INV001042-4,Taxable product billed with no VAT,18984.6
+header_not_equal_lines,invoices,INV043245,Header net differs from line total,-32000.0
+header_not_equal_lines,invoices,INV019292,Header net differs from line total,-26000.0
+header_not_equal_lines,invoices,INV001460,Header net differs from line total,50000.0
+header_not_equal_lines,invoices,INV006414,Header net differs from line total,-57000.0
+header_not_equal_lines,invoices,INV040281,Header net differs from line total,32000.0
+header_not_equal_lines,invoices,INV036964,Header net differs from line total,17000.0
+header_not_equal_lines,invoices,INV041882,Header net differs from line total,52000.0
+header_not_equal_lines,invoices,INV027033,Header net differs from line total,-17000.0
+header_not_equal_lines,invoices,INV003093,Header net differs from line total,7000.0
+header_not_equal_lines,invoices,INV040003,Header net differs from line total,-54000.0
+header_not_equal_lines,invoices,INV023564,Header net differs from line total,-18000.0
+header_not_equal_lines,invoices,INV048361,Header net differs from line total,-29000.0
+header_not_equal_lines,invoices,INV023209,Header net differs from line total,20000.0
+header_not_equal_lines,invoices,INV024807,Header net differs from line total,-20000.0
+header_not_equal_lines,invoices,INV000866,Header net differs from line total,59000.0
+header_not_equal_lines,invoices,INV001708,Header net differs from line total,-36000.0
+header_not_equal_lines,invoices,INV006449,Header net differs from line total,-57000.0
+header_not_equal_lines,invoices,INV012995,Header net differs from line total,-57000.0
+header_not_equal_lines,invoices,INV015837,Header net differs from line total,12000.0
+header_not_equal_lines,invoices,INV046987,Header net differs from line total,31000.0
+header_not_equal_lines,invoices,INV008875,Header net differs from line total,-47000.0
+header_not_equal_lines,invoices,INV012671,Header net differs from line total,-5000.0
+header_not_equal_lines,invoices,INV049808,Header net differs from line total,-54000.0
+header_not_equal_lines,invoices,INV008900,Header net differs from line total,13000.0
+header_not_equal_lines,invoices,INV013490,Header net differs from line total,48000.0
+cutoff_error,invoices,INV029280,Delivered 2025-08-06,9317987.5
+cutoff_error,invoices,INV019234,Delivered 2024-12-04,689450.0
+cutoff_error,invoices,INV013129,Delivered 2024-07-06,316750.5
+cutoff_error,invoices,INV019201,Delivered 2024-12-06,2272132.25
+cutoff_error,invoices,INV033390,Delivered 2025-11-07,4173281.0
+cutoff_error,invoices,INV013159,Delivered 2024-07-04,2416200.0
+cutoff_error,invoices,INV022949,Delivered 2025-03-07,4441320.0
+cutoff_error,invoices,INV019260,Delivered 2024-12-03,4425894.0
+cutoff_error,invoices,INV022918,Delivered 2025-03-06,861000.0
+cutoff_error,invoices,INV006667,Delivered 2024-01-05,2316720.0
+cutoff_error,invoices,INV015261,Delivered 2024-09-03,4131950.0
+cutoff_error,invoices,INV000943,Delivered 2023-08-07,1421250.0
+cutoff_error,invoices,INV004042,Delivered 2023-11-08,732060.0
+cutoff_error,invoices,INV033308,Delivered 2025-11-04,24701265.0
+cutoff_error,invoices,INV020778,Delivered 2025-01-05,2107161.25
+cutoff_error,invoices,INV013172,Delivered 2024-07-06,3749773.5
+cutoff_error,invoices,INV026763,Delivered 2025-06-03,4479250.0
+cutoff_error,invoices,INV038099,Delivered 2026-02-05,1514403.0
+cutoff_error,invoices,INV039348,Delivered 2026-03-04,1259600.0
+cutoff_error,invoices,INV039356,Delivered 2026-03-06,5258864.0
+cutoff_error,invoices,INV019289,Delivered 2024-12-05,6496504.25
+cutoff_error,invoices,INV002902,Delivered 2023-10-06,1668842.0
+cutoff_error,invoices,INV022974,Delivered 2025-03-05,1405300.0
+cutoff_error,invoices,INV015253,Delivered 2024-09-02,2751252.0
+cutoff_error,invoices,INV002923,Delivered 2023-10-05,1075807.5
+cutoff_error,invoices,INV033391,Delivered 2025-11-04,5577957.0
+cutoff_error,invoices,INV034950,Delivered 2025-12-04,983962.25
+cutoff_error,invoices,INV024277,Delivered 2025-04-04,1204910.0
+cutoff_error,invoices,INV005192,Delivered 2023-12-05,761848.25
+cutoff_error,invoices,INV010837,Delivered 2024-05-06,364219.75
+cutoff_error,invoices,INV031888,Delivered 2025-10-04,1146343.0
+cutoff_error,invoices,INV002927,Delivered 2023-10-05,2517520.5
+cutoff_error,invoices,INV033260,Delivered 2025-11-03,642050.0
+cutoff_error,invoices,INV005237,Delivered 2023-12-06,1377545.5
+cutoff_error,invoices,INV022993,Delivered 2025-03-04,1779435.0
+cutoff_error,invoices,INV001907,Delivered 2023-09-05,1922800.0
+cutoff_error,invoices,INV009735,Delivered 2024-04-05,1971206.25
+cutoff_error,invoices,INV035075,Delivered 2025-12-08,2682273.75
+cutoff_error,invoices,INV009704,Delivered 2024-04-05,201550.0
+cutoff_error,invoices,INV019299,Delivered 2024-12-06,3815361.0
+cutoff_error,invoices,INV007602,Delivered 2024-02-05,1463483.0
+cutoff_error,invoices,INV009678,Delivered 2024-04-03,1210462.5
+cutoff_error,invoices,INV033270,Delivered 2025-11-02,323008.0
+cutoff_error,invoices,INV048602,Delivered 2026-09-06,572957.0
+cutoff_error,invoices,INV026744,Delivered 2025-06-05,141463.0
+cutoff_error,invoices,INV002954,Delivered 2023-10-08,1915067.0
+cutoff_error,invoices,INV045597,Delivered 2026-07-03,5524642.5
+cutoff_error,invoices,INV019283,Delivered 2024-12-07,714665.0
+cutoff_error,invoices,INV024270,Delivered 2025-04-06,1050050.0
+cutoff_error,invoices,INV015312,Delivered 2024-09-04,3966922.0
+cutoff_error,invoices,INV009673,Delivered 2024-04-04,2248659.0
+cutoff_error,invoices,INV015346,Delivered 2024-09-06,8230364.5
+cutoff_error,invoices,INV030483,Delivered 2025-09-06,651000.0
+cutoff_error,invoices,INV004044,Delivered 2023-11-06,558747.0
+cutoff_error,invoices,INV048676,Delivered 2026-09-03,4667252.0
+cutoff_error,invoices,INV019247,Delivered 2024-12-05,1625581.25
+cutoff_error,invoices,INV031893,Delivered 2025-10-07,1021552.0
+cutoff_error,invoices,INV036803,Delivered 2026-01-02,807850.0
+cutoff_error,invoices,INV025446,Delivered 2025-05-05,342730.75
+cutoff_error,invoices,INV021924,Delivered 2025-02-05,1075993.0
+missing_sales_rep,invoices,INV005778,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV044819,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV021231,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV013476,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV035147,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV047296,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV005940,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV000818,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV024438,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV016943,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV005216,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV029597,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV045294,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV027884,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV003597,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV026674,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV049802,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV028828,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV017917,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV039313,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV006140,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV050278,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV024420,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV037748,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV037572,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV021623,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV019945,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV007909,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV039734,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV037605,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV010600,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV006742,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV027292,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV020644,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV040452,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV038561,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV001952,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV005995,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV026293,Sales rep left blank,0.0
+missing_sales_rep,invoices,INV029963,Sales rep left blank,0.0
+cash_on_wrong_customer,receipt_allocations,RC029846,Paid INV045373 but allocated to INV047054,4205706.38
+cash_on_wrong_customer,receipt_allocations,RC030662,Paid INV044662 but allocated to INV047660,1937052.98
+cash_on_wrong_customer,receipt_allocations,RC030447,Paid INV043937 but allocated to INV047577,976798.75
+cash_on_wrong_customer,receipt_allocations,RC029554,Paid INV039952 but allocated to INV046706,6418363.38
+cash_on_wrong_customer,receipt_allocations,RC029828,Paid INV046645 but allocated to INV046750,3732885.07
+cash_on_wrong_customer,receipt_allocations,RC030882,Paid INV045756 but allocated to INV046414,1495496.2
+cash_on_wrong_customer,receipt_allocations,RC029899,Paid INV046177 but allocated to INV047111,2814530.6
+cash_on_wrong_customer,receipt_allocations,RC029964,Paid INV045917 but allocated to INV045630,601335.11
+cash_on_wrong_customer,receipt_allocations,RC030466,Paid INV045991 but allocated to INV047319,1125346.25
+cash_on_wrong_customer,receipt_allocations,RC030491,Paid INV047598 but allocated to INV047450,3908436.77
+cash_on_wrong_customer,receipt_allocations,RC030031,Paid INV044655 but allocated to INV047742,420431.11
+cash_on_wrong_customer,receipt_allocations,RC030220,Paid INV047395 but allocated to INV012667,275847.59
+cash_on_wrong_customer,receipt_allocations,RC029482,Paid INV046305 but allocated to INV045696,2308312.58
+cash_on_wrong_customer,receipt_allocations,RC029900,Paid INV043417 but allocated to INV047559,4612781.07
+cash_on_wrong_customer,receipt_allocations,RC029589,Paid INV045112 but allocated to INV044869,3272149.51
+duplicate_receipt,receipts,RC031316,Same bank reference as RC017756,7508325.34
+duplicate_receipt,receipts,RC031317,Same bank reference as RC015990,24214150.03
+duplicate_receipt,receipts,RC031318,Same bank reference as RC024639,11579387.24
+duplicate_receipt,receipts,RC031319,Same bank reference as RC024002,532895.76
+duplicate_receipt,receipts,RC031320,Same bank reference as RC015843,2521793.64
+duplicate_receipt,receipts,RC031321,Same bank reference as RC002325,26023071.78
+duplicate_receipt,receipts,RC031322,Same bank reference as RC001297,1305075.82
+duplicate_receipt,receipts,RC031323,Same bank reference as RC024649,6834572.55
+duplicate_receipt,receipts,RC031324,Same bank reference as RC000213,438492.5
+duplicate_receipt,receipts,RC031325,Same bank reference as RC022674,8154353.51
+duplicate_receipt,receipts,RC031326,Same bank reference as RC024425,4352755.0
+duplicate_receipt,receipts,RC031327,Same bank reference as RC009790,4924640.85
+duplicate_receipt,receipts,RC031328,Same bank reference as RC017196,5007442.44
+duplicate_receipt,receipts,RC031329,Same bank reference as RC016155,1676731.1
+duplicate_receipt,receipts,RC031330,Same bank reference as RC002207,6117218.81
+duplicate_receipt,receipts,RC031331,Same bank reference as RC025380,759129.53
+duplicate_receipt,receipts,RC031332,Same bank reference as RC009941,5835114.79
+duplicate_receipt,receipts,RC031333,Same bank reference as RC027505,9572085.92
+duplicate_receipt,receipts,RC031334,Same bank reference as RC012307,3540498.15
+duplicate_receipt,receipts,RC031335,Same bank reference as RC019216,9845820.26
+duplicate_receipt,receipts,RC031336,Same bank reference as RC001240,2529180.41
+duplicate_receipt,receipts,RC031337,Same bank reference as RC012121,4746209.85
+duplicate_receipt,receipts,RC031338,Same bank reference as RC020427,29152752.54
+duplicate_receipt,receipts,RC031339,Same bank reference as RC007095,2055658.82
+duplicate_receipt,receipts,RC031340,Same bank reference as RC014052,1432167.83
+duplicate_receipt,receipts,RC031341,Same bank reference as RC000627,10159013.76
+duplicate_receipt,receipts,RC031342,Same bank reference as RC016827,1160436.16
+duplicate_receipt,receipts,RC031343,Same bank reference as RC020765,1951171.21
+duplicate_receipt,receipts,RC031344,Same bank reference as RC004772,8088303.01
+duplicate_receipt,receipts,RC031345,Same bank reference as RC025342,1123507.01
+duplicate_invoice,invoices,INV050279,Order already billed on INV027113,11096878.06
+duplicate_invoice,invoices,INV050280,Order already billed on INV010912,2102569.92
+duplicate_invoice,invoices,INV050281,Order already billed on INV008181,3758341.37
+duplicate_invoice,invoices,INV050282,Order already billed on INV007140,4970427.42
+duplicate_invoice,invoices,INV050283,Order already billed on INV013581,16302756.5
+duplicate_invoice,invoices,INV050284,Order already billed on INV042255,6227932.61
+duplicate_invoice,invoices,INV050285,Order already billed on INV018607,2795936.4
+duplicate_invoice,invoices,INV050286,Order already billed on INV000569,4799229.52
+duplicate_invoice,invoices,INV050287,Order already billed on INV008320,1251137.85
+duplicate_invoice,invoices,INV050288,Order already billed on INV019787,2271700.8
+duplicate_invoice,invoices,INV050289,Order already billed on INV004777,2865025.96
+duplicate_invoice,invoices,INV050290,Order already billed on INV035725,4280076.91
+duplicate_invoice,invoices,INV050291,Order already billed on INV024276,479023.88
+duplicate_invoice,invoices,INV050292,Order already billed on INV011837,2669019.68
+duplicate_invoice,invoices,INV050293,Order already billed on INV014149,2665024.19
+duplicate_invoice,invoices,INV050294,Order already billed on INV019876,927521.56
+duplicate_invoice,invoices,INV050295,Order already billed on INV027601,659675.37
+duplicate_invoice,invoices,INV050296,Order already billed on INV044337,1612082.98
+duplicate_invoice,invoices,INV050297,Order already billed on INV045047,367260.3
+duplicate_invoice,invoices,INV050298,Order already billed on INV037954,350031.83
+duplicate_invoice,invoices,INV050299,Order already billed on INV031466,2736828.33
+duplicate_invoice,invoices,INV050300,Order already billed on INV015083,1235864.53
+duplicate_invoice,invoices,INV050301,Order already billed on INV043137,4026205.69
+duplicate_invoice,invoices,INV050302,Order already billed on INV002559,3645122.26
+duplicate_invoice,invoices,INV050303,Order already billed on INV015499,1240967.74
+duplicate_invoice,invoices,INV050304,Order already billed on INV000639,2659192.04
+duplicate_invoice,invoices,INV050305,Order already billed on INV033022,1531461.71
+duplicate_invoice,invoices,INV050306,Order already billed on INV027945,1180703.07
+duplicate_invoice,invoices,INV050307,Order already billed on INV008871,6611445.4
+duplicate_invoice,invoices,INV050308,Order already billed on INV023071,558818.4
+duplicate_invoice,invoices,INV050309,Order already billed on INV026301,1855020.0
+duplicate_invoice,invoices,INV050310,Order already billed on INV028863,6132035.68
+duplicate_invoice,invoices,INV050311,Order already billed on INV016268,2315453.05
+duplicate_invoice,invoices,INV050312,Order already billed on INV023270,3172712.97
+duplicate_invoice,invoices,INV050313,Order already billed on INV049555,14774165.22
+duplicate_invoice,invoices,INV050314,Order already billed on INV031615,938141.76
+duplicate_invoice,invoices,INV050315,Order already billed on INV042248,3989808.75
+duplicate_invoice,invoices,INV050316,Order already billed on INV037149,757692.79
+duplicate_invoice,invoices,INV050317,Order already billed on INV030885,1001010.71
+duplicate_invoice,invoices,INV050318,Order already billed on INV029346,1144769.89
+duplicate_invoice,invoices,INV050319,Order already billed on INV023466,3227550.98
+duplicate_invoice,invoices,INV050320,Order already billed on INV015850,3243751.54
+duplicate_invoice,invoices,INV050321,Order already billed on INV030900,708531.43
+duplicate_invoice,invoices,INV050322,Order already billed on INV042173,2372398.12
+duplicate_invoice,invoices,INV050323,Order already billed on INV010975,1675746.54
+gl_posted_next_month,gl_postings,INV050277,September invoice posted to the GL on 1 October,525420.23
+gl_posted_next_month,gl_postings,INV050186,September invoice posted to the GL on 1 October,9310455.6
+gl_posted_next_month,gl_postings,INV050225,September invoice posted to the GL on 1 October,5318223.6
+gl_posted_next_month,gl_postings,INV050194,September invoice posted to the GL on 1 October,2964267.62
+gl_posted_next_month,gl_postings,INV050122,September invoice posted to the GL on 1 October,2049112.41
+gl_posted_next_month,gl_postings,INV050170,September invoice posted to the GL on 1 October,433270.25
+gl_posted_next_month,gl_postings,INV050125,September invoice posted to the GL on 1 October,1394591.97
+gl_posted_next_month,gl_postings,INV050263,September invoice posted to the GL on 1 October,3334109.47
+gl_invoice_missing,gl_postings,INV025817,Invoice never reached the GL,1073226.25
+gl_invoice_missing,gl_postings,INV036098,Invoice never reached the GL,3153727.5
+gl_invoice_missing,gl_postings,INV039345,Invoice never reached the GL,7469079.44
+gl_invoice_missing,gl_postings,INV043820,Invoice never reached the GL,1859805.9
+gl_invoice_missing,gl_postings,INV035587,Invoice never reached the GL,3237386.73
+gl_invoice_missing,gl_postings,INV025292,Invoice never reached the GL,1608401.58
+gl_invoice_missing,gl_postings,INV043896,Invoice never reached the GL,1295671.16
+gl_invoice_missing,gl_postings,INV013737,Invoice never reached the GL,10316986.29
+gl_invoice_missing,gl_postings,INV047458,Invoice never reached the GL,6471026.25
+gl_invoice_missing,gl_postings,INV031559,Invoice never reached the GL,2236862.94
+gl_invoice_missing,gl_postings,INV017747,Invoice never reached the GL,1510590.0
+gl_invoice_missing,gl_postings,INV031491,Invoice never reached the GL,2011368.0
+gl_receipt_transposed,gl_postings,RC020915,Receipt 7335305.42 posted as 3735305.42,3600000.0
+gl_receipt_transposed,gl_postings,RC024025,Receipt 1461607.78 posted as 4161607.78,-2700000.0
+gl_receipt_transposed,gl_postings,RC029402,Receipt 1785897.32 posted as 7185897.32,-5400000.0
+gl_receipt_transposed,gl_postings,RC019692,Receipt 13009566.05 posted as 10309566.05,2700000.0
+gl_receipt_transposed,gl_postings,RC008394,Receipt 16040353.20 posted as 10640353.20,5400000.0
+gl_receipt_transposed,gl_postings,RC027462,Receipt 5178073.29 posted as 1578073.29,3600000.0
+gl_receipt_transposed,gl_postings,RC011912,Receipt 5645523.29 posted as 6545523.29,-900000.0
+gl_receipt_transposed,gl_postings,RC014282,Receipt 1092908.24 posted as 192908.24,900000.0
+gl_receipt_transposed,gl_postings,RC026545,Receipt 3254298.59 posted as 2354298.59,900000.0
+gl_receipt_transposed,gl_postings,RC020713,Receipt 1080966.09 posted as 180966.09,900000.0
+gl_manual_journal,gl_postings,MJ001,"Manual journal to AR control, nothing in the subledger",3800000.0
+gl_manual_journal,gl_postings,MJ002,"Manual journal to AR control, nothing in the subledger",2700000.0
+gl_manual_journal,gl_postings,MJ003,"Manual journal to AR control, nothing in the subledger",900000.0
+gl_manual_journal,gl_postings,MJ004,"Manual journal to AR control, nothing in the subledger",-3900000.0
+gl_manual_journal,gl_postings,MJ005,"Manual journal to AR control, nothing in the subledger",-2500000.0
+gl_manual_journal,gl_postings,MJ006,"Manual journal to AR control, nothing in the subledger",-900000.0
+state_not_standard,customers,C0274,State held as ' Kano ',0.0
+state_not_standard,customers,C0071,State held as 'LAGOS',0.0
+state_not_standard,customers,C0120,State held as 'OYO',0.0
+state_not_standard,customers,C0344,State held as 'fct',0.0
+state_not_standard,customers,C0215,State held as 'anambra',0.0
+state_not_standard,customers,C0208,State held as 'Lagos State',0.0
+state_not_standard,customers,C0223,State held as 'Anambra State',0.0
+state_not_standard,customers,C0041,State held as ' Lagos ',0.0
+state_not_standard,customers,C0204,State held as ' Lagos ',0.0
+state_not_standard,customers,C0028,State held as 'ANAMBRA',0.0
+state_not_standard,customers,C0162,State held as ' Kano ',0.0
+state_not_standard,customers,C0001,State held as 'kano',0.0
+state_not_standard,customers,C0291,State held as 'Oyo State',0.0
+state_not_standard,customers,C0390,State held as 'KANO',0.0
+state_not_standard,customers,C0397,State held as ' FCT ',0.0
+state_not_standard,customers,C0172,State held as 'oyo',0.0
+state_not_standard,customers,C0186,State held as 'lagos',0.0
+state_not_standard,customers,C0093,State held as 'kano',0.0
+state_not_standard,customers,C0278,State held as 'KANO',0.0
+state_not_standard,customers,C0321,State held as ' FCT ',0.0
+state_not_standard,customers,C0388,State held as 'Anambra State',0.0
+state_not_standard,customers,C0006,State held as 'Anambra State',0.0
+state_not_standard,customers,C0078,State held as 'kano',0.0
+state_not_standard,customers,C0240,State held as 'OYO',0.0
+state_not_standard,customers,C0329,State held as 'Lagos State',0.0
+state_not_standard,customers,C0081,State held as 'LAGOS',0.0
+state_not_standard,customers,C0054,State held as 'KANO',0.0
+state_not_standard,customers,C0369,State held as 'Anambra State',0.0
+state_not_standard,customers,C0210,State held as 'LAGOS',0.0
+state_not_standard,customers,C0197,State held as 'OYO',0.0
+state_not_standard,customers,C0342,State held as 'fct',0.0
+state_not_standard,customers,C0271,State held as 'lagos',0.0
+state_not_standard,customers,C0264,State held as 'Anambra State',0.0
+state_not_standard,customers,C0253,State held as 'Lagos State',0.0
+state_not_standard,customers,C0165,State held as 'Lagos State',0.0
+state_not_standard,customers,C0257,State held as 'rivers',0.0
+state_not_standard,customers,C0333,State held as 'anambra',0.0
+state_not_standard,customers,C0389,State held as 'kano',0.0
+state_not_standard,customers,C0248,State held as ' Lagos ',0.0
+state_not_standard,customers,C0173,State held as 'FCT State',0.0
+state_not_standard,customers,C0068,State held as 'oyo',0.0
+state_not_standard,customers,C0213,State held as 'FCT State',0.0
+state_not_standard,customers,C0236,State held as 'Lagos State',0.0
+state_not_standard,customers,C0279,State held as 'ANAMBRA',0.0
+state_not_standard,customers,C0385,State held as ' Kano ',0.0
+state_not_standard,customers,C0046,State held as ' Lagos ',0.0
+state_not_standard,customers,C0116,State held as ' Kano ',0.0
+state_not_standard,customers,C0119,State held as 'kano',0.0
+state_not_standard,customers,C0160,State held as 'anambra',0.0
+state_not_standard,customers,C0416,State held as 'LAGOS',0.0
+state_not_standard,customers,C0031,State held as 'Lagos State',0.0
+state_not_standard,customers,C0403,State held as 'LAGOS',0.0
+state_not_standard,customers,C0106,State held as 'Lagos State',0.0
+state_not_standard,customers,C0275,State held as 'LAGOS',0.0
+state_not_standard,customers,C0023,State held as 'lagos',0.0
+state_not_standard,customers,C0127,State held as 'Kano State',0.0
+state_not_standard,customers,C0107,State held as 'Lagos State',0.0
+state_not_standard,customers,C0185,State held as 'KANO',0.0
+state_not_standard,customers,C0064,State held as 'Lagos State',0.0
+state_not_standard,customers,C0421,State held as ' Lagos ',0.0
+date_format_mixed,customers,C0318,Opened date held as 03/01/2019,0.0
+date_format_mixed,customers,C0123,Opened date held as 07/08/2019,0.0
+date_format_mixed,customers,C0195,Opened date held as 21/11/2019,0.0
+date_format_mixed,customers,C0337,Opened date held as 27/03/2019,0.0
+date_format_mixed,customers,C0305,Opened date held as 25/06/2022,0.0
+date_format_mixed,customers,C0297,Opened date held as 13/04/2018,0.0
+date_format_mixed,customers,C0070,Opened date held as 14/03/2024,0.0
+date_format_mixed,customers,C0042,Opened date held as 04/08/2020,0.0
+date_format_mixed,customers,C0290,Opened date held as 06/10/2021,0.0
+date_format_mixed,customers,C0242,Opened date held as 14/01/2021,0.0
+date_format_mixed,customers,C0107,Opened date held as 16/02/2026,0.0
+date_format_mixed,customers,C0348,Opened date held as 24/10/2020,0.0
+date_format_mixed,customers,C0343,Opened date held as 04/05/2020,0.0
+date_format_mixed,customers,C0286,Opened date held as 19/01/2018,0.0
+date_format_mixed,customers,C0103,Opened date held as 10/07/2022,0.0
+date_format_mixed,customers,C0115,Opened date held as 25/02/2022,0.0
+date_format_mixed,customers,C0339,Opened date held as 15/02/2024,0.0
+date_format_mixed,customers,C0349,Opened date held as 11/10/2025,0.0
+date_format_mixed,customers,C0144,Opened date held as 19/10/2020,0.0
+date_format_mixed,customers,C0157,Opened date held as 08/08/2019,0.0
+date_format_mixed,customers,C0131,Opened date held as 30/11/2020,0.0
+date_format_mixed,customers,C0180,Opened date held as 14/05/2019,0.0
+date_format_mixed,customers,C0104,Opened date held as 07/03/2018,0.0
+date_format_mixed,customers,C0200,Opened date held as 07/03/2020,0.0
+date_format_mixed,customers,C0153,Opened date held as 06/03/2024,0.0
+date_format_mixed,customers,C0357,Opened date held as 08/02/2021,0.0
+date_format_mixed,customers,C0172,Opened date held as 26/10/2025,0.0
+date_format_mixed,customers,C0263,Opened date held as 24/05/2023,0.0
+date_format_mixed,customers,C0095,Opened date held as 13/07/2021,0.0
+date_format_mixed,customers,C0125,Opened date held as 06/04/2022,0.0
+date_format_mixed,customers,C0403,Opened date held as 15/09/2020,0.0
+date_format_mixed,customers,C0187,Opened date held as 09/03/2019,0.0
+date_format_mixed,customers,C0252,Opened date held as 21/01/2018,0.0
+date_format_mixed,customers,C0048,Opened date held as 15/01/2019,0.0
+date_format_mixed,customers,C0126,Opened date held as 08/03/2019,0.0
+payment_terms_missing,customers,C0030,Payment terms left blank,0.0
+payment_terms_missing,customers,C0120,Payment terms left blank,0.0
+payment_terms_missing,customers,C0200,Payment terms left blank,0.0
+payment_terms_missing,customers,C0146,Payment terms left blank,0.0
+payment_terms_missing,customers,C0184,Payment terms left blank,0.0
+payment_terms_missing,customers,C0067,Payment terms left blank,0.0

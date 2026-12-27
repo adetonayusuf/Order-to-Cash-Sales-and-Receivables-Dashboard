@@ -1,0 +1,68 @@
+table Payments
+	lineageTag: 8d2d7886-c258-502b-b4d7-f01fce9c0451
+
+	column 'Allocation Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eda51dea-e10d-5359-95c5-d803989281f8
+		summarizeBy: none
+		sourceColumn: allocation_id
+
+	column 'Allocated Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 71043826-37d3-56cc-80b1-9c9bdd0aacad
+		summarizeBy: none
+		sourceColumn: allocated_date
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23e0a67f-a644-5c7e-a5bc-4a789f81e530
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90d2a5ce-e897-55eb-8178-54b34e749bfd
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column Amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 665c6484-46f0-58fd-8935-541ef5e8f2fe
+		summarizeBy: none
+		sourceColumn: amount
+
+	column 'Days Late'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 77e8491b-6c9f-5fd2-abde-05012399b623
+		summarizeBy: none
+		sourceColumn: days_late
+
+	column 'Days To Pay'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b15c783-28ef-5d1b-9d29-d5030e6715e4
+		summarizeBy: none
+		sourceColumn: days_to_pay
+
+	partition Payments = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "payments"]}[Data]
+				in
+				    Data
+

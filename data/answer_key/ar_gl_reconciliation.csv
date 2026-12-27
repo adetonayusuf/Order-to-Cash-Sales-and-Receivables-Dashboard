@@ -1,0 +1,7 @@
+item,amount_naira
+AR subledger balance,9433395127.17
+Less: invoices missing from the GL,-42244132.04
+Less: September invoices posted in October,-25329451.15
+Add: receipts posted to the GL at the wrong amount,9000000.00
+Add: manual journals to AR control,100000.00
+GL AR control balance,9374921543.98

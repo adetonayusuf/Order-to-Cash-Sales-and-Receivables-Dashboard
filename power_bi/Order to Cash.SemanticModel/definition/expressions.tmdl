@@ -1,0 +1,8 @@
+/// PostgreSQL server name
+expression Server = "localhost" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 99f7f5fb-c605-5541-894e-b835b2f72112
+
+/// Database name
+expression Database = "order_to_cash" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: b71f2d94-5e7c-5121-b361-dca2346f20d0
+

@@ -1,0 +1,1259 @@
+table _Measures
+	lineageTag: f1fa4730-c8d0-5602-af41-65f60710a090
+
+	/// Invoiced sales after discount, before VAT and credit notes. Duplicate invoices excluded.
+	measure 'Net Sales' = CALCULATE ( SUM ( Sales[Net Sales Amount] ), KEEPFILTERS ( Sales[Is Duplicate] = FALSE () ) )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: d05c6b68-3a33-5499-afdd-78d88f6650eb
+
+	/// Includes duplicate invoices, so it agrees to the invoice lines in the books.
+	measure 'Net Sales as Reported' = SUM ( Sales[Net Sales Amount] )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: 5e8ca6d1-5343-5229-acbf-c248dfb03f89
+
+	/// Same period last year. Blank when last year is incomplete.
+	measure 'Net Sales LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: cbae08f3-9d5d-5e6d-8f50-7044f15c8ea8
+
+	measure 'Sales Growth %' = IF ( NOT ISBLANK ( [Net Sales LY] ), DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 21685ad4-3316-565c-a33a-de28d3915b10
+
+	measure 'Cost of Sales' = CALCULATE ( SUM ( Sales[Cost Amount] ), KEEPFILTERS ( Sales[Is Duplicate] = FALSE () ) )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: d64a2d11-d018-5364-9540-b67b44085f73
+
+	measure 'Gross Profit' = [Net Sales] - [Cost of Sales]
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: d72e758f-222a-5069-8f8d-35e42eacc2d0
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 12dc57f5-a158-5f49-977d-eb3f4104011a
+
+	measure 'Cartons Sold' = CALCULATE ( SUM ( Sales[Quantity Invoiced] ), KEEPFILTERS ( Sales[Is Duplicate] = FALSE () ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: a3bd5a65-3515-52e4-9a56-fb713daa4050
+
+	measure 'Cartons Sold LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Cartons Sold], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 4f052479-a142-5524-bfad-2f3c6364e3a8
+
+	measure Invoices = CALCULATE ( DISTINCTCOUNT ( Sales[Invoice No] ), KEEPFILTERS ( Sales[Is Duplicate] = FALSE () ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: e15f0b5c-780e-5f07-adb9-6a45a5c306f3
+
+	measure 'Average Invoice' = DIVIDE ( [Net Sales], [Invoices] )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: 57f5ca3a-e8a5-5db1-8f84-fc08e8fd76c6
+
+	measure 'Discount %' = DIVIDE ( CALCULATE ( SUM ( Sales[Discount Amount] ), KEEPFILTERS ( Sales[Is Duplicate] = FALSE () ) ), CALCULATE ( SUM ( Sales[Gross Sales Amount] ), KEEPFILTERS ( Sales[Is Duplicate] = FALSE () ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 8ef7ce1b-76f4-5ae6-84c7-0bf7d6d2a11c
+
+	measure 'Share of Sales %' = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED ( Product ), ALLSELECTED ( Customer ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 11a3b739-48db-5d4d-9c6d-5924e32419b7
+
+	measure 'Credit Notes Value' = SUM ( 'Credit Notes'[Credit Amount] )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: ed4f0287-b8f6-5140-aabd-14c2c816b4ca
+
+	measure 'Credit Notes % of Sales' = DIVIDE ( [Credit Notes Value], [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 1 Sales
+		lineageTag: 1d8d66b6-e0c4-51a5-b7ab-d7f5c36f9c45
+
+	/// Targets are set by month, branch and category.
+	measure 'Sales Target' = CALCULATE ( SUM ( Targets[Target Amount] ), TREATAS ( VALUES ( Product[Category] ), Targets[Category] ) )
+		formatString: "₦"#,0
+		displayFolder: 2 Target and bridge
+		lineageTag: 6b812fc4-35c3-5f70-b16c-1f05fa5adaff
+
+	measure 'Target Variance' = IF ( NOT ISBLANK ( [Sales Target] ), [Net Sales] - [Sales Target] )
+		formatString: "₦"#,0
+		displayFolder: 2 Target and bridge
+		lineageTag: 4909956d-44ac-5016-ac9f-2860751aeeef
+
+	measure 'Target Achieved %' = DIVIDE ( [Net Sales], [Sales Target] )
+		formatString: 0.0%
+		displayFolder: 2 Target and bridge
+		lineageTag: 2e7e4ed8-5bcd-57a0-8753-e4b8229d6fce
+
+	/// Change in average price per product, at this year's volume.
+	measure 'Price Effect' =
+			IF (
+			    NOT ISBLANK ( [Net Sales LY] ),
+			    SUMX ( VALUES ( Product[Product Key] ), [Net Sales] - [Cartons Sold] * DIVIDE ( [Net Sales LY], [Cartons Sold LY] ) )
+			)
+		formatString: "₦"#,0
+		displayFolder: 2 Target and bridge
+		lineageTag: 939425da-8d9c-55b0-a53a-b52d1cda1dc8
+
+	/// Growth in cartons per category, at last year's prices.
+	measure 'Volume Effect' =
+			IF (
+			    NOT ISBLANK ( [Net Sales LY] ),
+			    SUMX ( VALUES ( Product[Category] ), [Net Sales LY] * ( DIVIDE ( [Cartons Sold], [Cartons Sold LY] ) - 1 ) )
+			)
+		formatString: "₦"#,0
+		displayFolder: 2 Target and bridge
+		lineageTag: 091d2ffb-505d-5487-a199-afcc563f17e1
+
+	/// Shift between cheaper and dearer products.
+	measure 'Mix Effect' = IF ( NOT ISBLANK ( [Net Sales LY] ), [Net Sales] - [Net Sales LY] - [Price Effect] - [Volume Effect] )
+		formatString: "₦"#,0
+		displayFolder: 2 Target and bridge
+		lineageTag: aa7cc0a7-899f-5c5d-b823-240b1487371d
+
+	/// Last month end in the period selected. Balances are never added across months.
+	measure 'Snapshot Date' =
+			VAR LastDay = MAX ( 'Date'[Date] )
+			RETURN
+			    CALCULATE ( MAX ( 'AR Snapshot'[Snapshot Date] ), REMOVEFILTERS (), 'AR Snapshot'[Snapshot Date] <= LastDay )
+		formatString: dd mmm yyyy
+		displayFolder: 3 Receivables
+		lineageTag: f4599f0c-bfe1-559a-b377-478e3cf252ed
+
+	/// Unpaid invoices including VAT at the last month end selected. Duplicate invoices excluded.
+	measure Receivables =
+			VAR SnapDate = [Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'AR Snapshot'[Balance] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'AR Snapshot'[Snapshot Date] = SnapDate,
+			        KEEPFILTERS ( 'AR Snapshot'[Item Type] = "Invoice" ),
+			        KEEPFILTERS ( 'AR Snapshot'[Is Duplicate] = FALSE () )
+			    )
+		formatString: "₦"#,0
+		displayFolder: 3 Receivables
+		lineageTag: bef6c9fc-7c00-51f3-a878-c6e580159664
+
+	measure 'Not Yet Due' = CALCULATE ( [Receivables], KEEPFILTERS ( 'AR Snapshot'[Days Overdue] = 0 ) )
+		formatString: "₦"#,0
+		displayFolder: 3 Receivables
+		lineageTag: 5b152e65-9d2a-537e-90f6-1d0a15935865
+
+	measure Overdue = CALCULATE ( [Receivables], KEEPFILTERS ( 'AR Snapshot'[Days Overdue] > 0 ) )
+		formatString: "₦"#,0
+		displayFolder: 3 Receivables
+		lineageTag: aa794712-f6b2-5c5d-a0ae-5339c430d362
+
+	measure 'Overdue %' = DIVIDE ( [Overdue], [Receivables] )
+		formatString: 0.0%
+		displayFolder: 3 Receivables
+		lineageTag: 055430fa-839e-5df8-abcf-b8d3da487621
+
+	measure 'Over 90 Days' = CALCULATE ( [Receivables], KEEPFILTERS ( 'AR Snapshot'[Days Overdue] > 90 ) )
+		formatString: "₦"#,0
+		displayFolder: 3 Receivables
+		lineageTag: 502edb3f-b65a-5323-9bf7-ccff281bb769
+
+	measure 'Oldest Days Overdue' =
+			VAR SnapDate = [Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        MAX ( 'AR Snapshot'[Days Overdue] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'AR Snapshot'[Snapshot Date] = SnapDate,
+			        KEEPFILTERS ( 'AR Snapshot'[Item Type] = "Invoice" ),
+			        KEEPFILTERS ( 'AR Snapshot'[Is Duplicate] = FALSE () )
+			    )
+		formatString: #,0
+		displayFolder: 3 Receivables
+		lineageTag: 91ab79fa-eca5-54a3-91ed-9e785c7f671b
+
+	/// Customer cash not matched to an invoice, including receipts entered twice.
+	measure 'Unallocated Cash' =
+			VAR SnapDate = [Snapshot Date]
+			RETURN
+			    - CALCULATE (
+			        SUM ( 'AR Snapshot'[Balance] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'AR Snapshot'[Snapshot Date] = SnapDate,
+			        KEEPFILTERS ( 'AR Snapshot'[Item Type] = "Unallocated cash" )
+			    )
+		formatString: "₦"#,0
+		displayFolder: 3 Receivables
+		lineageTag: b359284d-f56f-50cf-a0e2-964b6b91c7f5
+
+	measure 'Billed Last 3 Months' =
+			VAR SnapDate = [Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'AR Movements'[Amount] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        DATESBETWEEN ( 'Date'[Date], EOMONTH ( SnapDate, -3 ) + 1, SnapDate ),
+			        KEEPFILTERS ( 'AR Movements'[Transaction Type] = "Invoice" ),
+			    KEEPFILTERS ( 'AR Movements'[Is Duplicate] = FALSE () )
+			    )
+		formatString: "₦"#,0
+		displayFolder: 3 Receivables
+		lineageTag: ab33710f-e3a7-543e-933d-6b4eb007dd91
+
+	/// Days sales outstanding, based on the last three months of invoices.
+	measure DSO =
+			VAR SnapDate = [Snapshot Date]
+			VAR DaysInPeriod = INT ( SnapDate - EOMONTH ( SnapDate, -3 ) )
+			RETURN
+			    IF ( SnapDate >= DATE ( 2023, 9, 30 ), DIVIDE ( [Receivables], [Billed Last 3 Months] ) * DaysInPeriod )
+		formatString: 0.0
+		displayFolder: 3 Receivables
+		lineageTag: b3d0dd00-779c-53fa-96a9-1f9e37110068
+
+	/// What DSO would be if nobody paid late.
+	measure 'Best Possible DSO' =
+			VAR SnapDate = [Snapshot Date]
+			VAR DaysInPeriod = INT ( SnapDate - EOMONTH ( SnapDate, -3 ) )
+			RETURN
+			    IF ( SnapDate >= DATE ( 2023, 9, 30 ), DIVIDE ( [Not Yet Due], [Billed Last 3 Months] ) * DaysInPeriod )
+		formatString: 0.0
+		displayFolder: 3 Receivables
+		lineageTag: 4fe01fba-5d7a-5e92-94fb-18bee7b4680c
+
+	/// Days between due date and payment, weighted by value.
+	measure 'Average Days Late' = DIVIDE ( SUMX ( Payments, Payments[Amount] * Payments[Days Late] ), SUM ( Payments[Amount] ) )
+		formatString: 0.0
+		displayFolder: 4 Collections
+		lineageTag: 5c83e714-99e0-5b75-bfa0-a34395ac1dc5
+
+	measure 'Average Days Late LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Average Days Late], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: 0.0
+		displayFolder: 4 Collections
+		lineageTag: 4978f02d-e98f-594c-bde4-d2d486e764f3
+
+	measure 'Paid on Time %' = DIVIDE ( CALCULATE ( SUM ( Payments[Amount] ), KEEPFILTERS ( Payments[Days Late] <= 0 ) ), SUM ( Payments[Amount] ) )
+		formatString: 0.0%
+		displayFolder: 4 Collections
+		lineageTag: 939bb525-1404-5376-8276-f9106c2c5651
+
+	/// Share of collectable debt cleared in the last month selected.
+	measure 'Collection Effectiveness %' =
+			VAR SnapDate = [Snapshot Date]
+			VAR PriorEnd = EOMONTH ( SnapDate, -1 )
+			VAR Opening = CALCULATE ( [Receivables], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorEnd )
+			VAR Billed =
+			    CALCULATE (
+			        SUM ( 'AR Movements'[Amount] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        DATESBETWEEN ( 'Date'[Date], PriorEnd + 1, SnapDate ),
+			        KEEPFILTERS ( 'AR Movements'[Transaction Type] = "Invoice" ),
+			    KEEPFILTERS ( 'AR Movements'[Is Duplicate] = FALSE () )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Opening ), DIVIDE ( Opening + Billed - [Receivables], Opening + Billed - [Not Yet Due] ) )
+		formatString: 0.0%
+		displayFolder: 4 Collections
+		lineageTag: 8203997e-01ea-5f25-bce2-92aec9ee2ff4
+
+	/// Unpaid invoices less unallocated cash.
+	measure 'Account Balance' =
+			VAR SnapDate = [Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'AR Snapshot'[Balance] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'AR Snapshot'[Snapshot Date] = SnapDate,
+			        KEEPFILTERS ( 'AR Snapshot'[Is Duplicate] = FALSE () )
+			    )
+		formatString: "₦"#,0
+		displayFolder: 4 Collections
+		lineageTag: f0ee35dc-f211-5311-97d4-c9d2c3c4c479
+
+	measure 'Credit Limit Total' = SUM ( Customer[Credit Limit] )
+		formatString: "₦"#,0
+		displayFolder: 4 Collections
+		lineageTag: 03fda7b6-77ae-564f-b1ea-94ee29a51dec
+
+	/// Use by customer only.
+	measure 'Credit Limit Used %' = DIVIDE ( [Account Balance], [Credit Limit Total] )
+		formatString: 0%
+		displayFolder: 4 Collections
+		lineageTag: 5ad23b55-d039-5b78-81f9-9287d7fed322
+
+	measure 'Customers Over Limit' = COUNTROWS ( FILTER ( VALUES ( Customer[Customer Key] ), [Account Balance] > [Credit Limit Total] ) ) + 0
+		formatString: #,0
+		displayFolder: 4 Collections
+		lineageTag: c71b4164-eae6-5d86-9faf-d3359f661f58
+
+	measure 'Amount Over Limit' = SUMX ( VALUES ( Customer[Customer Key] ), MAX ( [Account Balance] - [Credit Limit Total], 0 ) )
+		formatString: "₦"#,0
+		displayFolder: 4 Collections
+		lineageTag: 3d7f40b5-b897-5f8a-939a-09acdd2e3257
+
+	measure 'Subledger Balance' = CALCULATE ( SUM ( Reconciliation[Amount] ), Reconciliation[Line No] = 1 )
+		formatString: "₦"#,0
+		displayFolder: 5 Controls
+		lineageTag: bc4dcc5d-a455-5776-bf6c-69240d0bc109
+
+	measure 'GL Control Balance' = CALCULATE ( SUM ( Reconciliation[Amount] ), Reconciliation[Line No] = 8 )
+		formatString: "₦"#,0
+		displayFolder: 5 Controls
+		lineageTag: 38baf850-a662-5a94-8e8e-d3c21a0024e5
+
+	measure 'Ledger Difference' = [Subledger Balance] - [GL Control Balance]
+		formatString: "₦"#,0
+		displayFolder: 5 Controls
+		lineageTag: dd30bff4-cd5b-5e79-8744-b754b6b5fd96
+
+	measure 'Unexplained Difference' = CALCULATE ( SUM ( Reconciliation[Amount] ), Reconciliation[Line No] = 9 )
+		formatString: "₦"#,0.00
+		displayFolder: 5 Controls
+		lineageTag: 532caf07-809e-5c7b-b6e9-e795f03e1bf5
+
+	measure 'Reconciling Amount' = CALCULATE ( SUM ( Reconciliation[Amount] ), KEEPFILTERS ( Reconciliation[Line No] IN { 2, 3, 4, 5 } ) )
+		formatString: "₦"#,0
+		displayFolder: 5 Controls
+		lineageTag: 5e210302-843c-59c5-bdb8-8077f9eb0064
+
+	measure 'Expected Credit Loss Total' = SUM ( 'Credit Loss'[Expected Credit Loss] )
+		formatString: "₦"#,0
+		displayFolder: 5 Controls
+		lineageTag: 249b84d5-66d4-5a33-8f51-2265223f9a5a
+
+	measure 'Gross Receivable Assessed' = SUM ( 'Credit Loss'[Gross Receivable] )
+		formatString: "₦"#,0
+		displayFolder: 5 Controls
+		lineageTag: 8af41299-7e67-5761-bd0a-60439b406481
+
+	measure 'Loss Coverage %' = DIVIDE ( [Expected Credit Loss Total], [Gross Receivable Assessed] )
+		formatString: 0.00%
+		displayFolder: 5 Controls
+		lineageTag: 28091d25-ccd1-518b-a52b-45f33073f6cf
+
+	/// Balance twelve months before the last month end selected.
+	measure 'Receivables LY' =
+			VAR PriorDate = EOMONTH ( [Snapshot Date], -12 )
+			RETURN
+			    CALCULATE ( [Receivables], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorDate )
+		formatString: "₦"#,0
+		displayFolder: 4 Collections
+		lineageTag: f7215de7-8838-5959-b759-bf317e989b58
+
+	measure 'DSO LY' =
+			VAR PriorDate = EOMONTH ( [Snapshot Date], -12 )
+			RETURN
+			    CALCULATE ( [DSO], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorDate )
+		formatString: 0.0
+		displayFolder: 4 Collections
+		lineageTag: 69657f1c-33db-551d-bb61-c02e5e4bfadc
+
+	measure 'Overdue % LY' =
+			VAR PriorDate = EOMONTH ( [Snapshot Date], -12 )
+			RETURN
+			    CALCULATE ( [Overdue %], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorDate )
+		formatString: 0.0%
+		displayFolder: 4 Collections
+		lineageTag: 39b51aa5-0515-5771-a244-72e5a3b2eff1
+
+	measure 'Overdue LY' =
+			VAR PriorDate = EOMONTH ( [Snapshot Date], -12 )
+			RETURN
+			    CALCULATE ( [Overdue], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorDate )
+		formatString: "₦"#,0
+		displayFolder: 4 Collections
+		lineageTag: 8b613ef6-24f6-5349-95ec-53db3c7e8cf2
+
+	measure 'Over 90 Days LY' =
+			VAR PriorDate = EOMONTH ( [Snapshot Date], -12 )
+			RETURN
+			    CALCULATE ( [Over 90 Days], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorDate )
+		formatString: "₦"#,0
+		displayFolder: 4 Collections
+		lineageTag: 1c9b9b9b-aa3c-5329-ba69-7b2f2bd80ae8
+
+	measure 'Collection Effectiveness % LY' =
+			VAR PriorDate = EOMONTH ( [Snapshot Date], -12 )
+			RETURN
+			    CALCULATE ( [Collection Effectiveness %], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = PriorDate )
+		formatString: 0.0%
+		displayFolder: 4 Collections
+		lineageTag: 847cc258-d6eb-5c49-bed4-f0fc0b050755
+
+	measure 'Gross Margin % LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: a9a6d890-7d21-5de6-8142-4c02b0f06690
+
+	measure 'Gross Profit LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: 1cf9ec23-1e32-5fbb-98d6-2b0d618810db
+
+	measure 'Average Invoice LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Average Invoice], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: "₦"#,0
+		displayFolder: 1 Sales
+		lineageTag: e52faf13-39aa-5b15-90b4-844483da5240
+
+	measure 'Discount % LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Discount %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: d70c8932-8019-5322-a064-b50bd3e1f68b
+
+	measure 'Credit Notes % LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Credit Notes % of Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: 0.00%
+		displayFolder: 1 Sales
+		lineageTag: c8e560cb-6958-5dda-993d-8f98b142d8c4
+
+	measure 'Active Customers LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Active Customers], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: c23ce8ab-b64c-511e-9bbd-91413e467db2
+
+	measure 'Paid on Time % LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Paid on Time %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: 0.0%
+		displayFolder: 4 Collections
+		lineageTag: 451daa06-4a86-54d8-9ad9-23199480881c
+
+	/// Customers invoiced in the period. Duplicate accounts are counted once.
+	measure 'Active Customers' = COUNTROWS ( SUMMARIZE ( FILTER ( Sales, Sales[Is Duplicate] = FALSE () ), Customer[Customer Group] ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 7b6edf23-6620-51f0-ae22-4ff38084269c
+
+	measure 'Share of Profit %' = DIVIDE ( [Gross Profit], CALCULATE ( [Gross Profit], ALLSELECTED ( Product ), ALLSELECTED ( Customer ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: f84fb958-789f-52f9-aca5-f71cfa95b42f
+
+	measure 'Top 10 Customer Share %' =
+			VAR Top10 = TOPN ( 10, VALUES ( Customer[Customer Group] ), [Net Sales] )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Net Sales], Top10 ), [Net Sales] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: dd2276d5-bc5f-5e27-98b9-4729a2507d97
+
+	measure 'Top 10 Customer Share % LY' =
+			VAR HasFullLastYear = CALCULATE ( COUNTROWS ( 'Date' ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) >= COUNTROWS ( 'Date' ) - 1
+			RETURN
+			    IF ( HasFullLastYear, CALCULATE ( [Top 10 Customer Share %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 668b89ef-04c6-51ae-9779-ca34f2649016
+
+	/// Positive means customers are paying later than last year.
+	measure 'Days Late Change' = IF ( NOT ISBLANK ( [Average Days Late LY] ), [Average Days Late] - [Average Days Late LY] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Collections
+		lineageTag: 2b039d8e-5958-5795-9119-3dea0784107d
+
+	measure 'Net Sales ₦m' = DIVIDE ( [Net Sales], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 44228d53-8b59-5a49-ab60-26c21bd5af2d
+
+	measure 'Net Sales LY ₦m' = DIVIDE ( [Net Sales LY], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 354b631c-178f-5752-a23f-a2c11e9846af
+
+	measure 'Sales Target ₦m' = DIVIDE ( [Sales Target], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 3391d41d-9fba-5ef8-8ce9-665c2503ce9d
+
+	measure 'Target Variance ₦m' = DIVIDE ( [Target Variance], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 78b3a2d9-23c1-5e71-9d69-226698fb1037
+
+	measure 'Gross Profit ₦m' = DIVIDE ( [Gross Profit], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 016f78e5-061a-5e7b-8268-75a83e9bd3c0
+
+	measure 'Average Invoice ₦m' = DIVIDE ( [Average Invoice], 1000000 )
+		formatString: 0.00
+		displayFolder: 7 Display in ₦m
+		lineageTag: 558aba22-65d5-5bd4-a757-564d1e3b0ac7
+
+	measure 'Receivables ₦m' = DIVIDE ( [Receivables], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 7f702428-618c-519b-876d-2f78b2e29c22
+
+	measure 'Overdue ₦m' = DIVIDE ( [Overdue], 1000000 )
+		formatString: #,0;(#,0);0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 598c87d9-dc97-5755-a216-7441b219c0d8
+
+	measure 'Over 90 Days ₦m' = DIVIDE ( [Over 90 Days], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: d2a68741-3c16-5b37-8ba8-a1cb5d8b985c
+
+	measure 'Credit Limit Total ₦m' = DIVIDE ( [Credit Limit Total], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: d850933c-71eb-5b9b-942f-b81899cc7821
+
+	measure 'Reconciling Amount ₦m' = DIVIDE ( [Reconciling Amount], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 39ab39f1-9ded-5e38-89cd-a0ed92ddb133
+
+	measure 'Expected Credit Loss Total ₦m' = DIVIDE ( [Expected Credit Loss Total], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 1a76cb5c-2e88-5fdf-9836-b460d2e3b1f1
+
+	measure 'Gross Receivable Assessed ₦m' = DIVIDE ( [Gross Receivable Assessed], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 29216ca0-2db4-58ca-a7dd-5a26df39f399
+
+	/// Receivables with one decimal, for customer lists.
+	measure 'Balance ₦m' = DIVIDE ( [Receivables], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: c6732741-bb7f-5607-9df8-bc085e65f827
+
+	measure 'Overdue Balance ₦m' = DIVIDE ( [Overdue], 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 34aed7c6-d7db-5193-9f20-31a24320146e
+
+	measure 'Reconciliation ₦m' = DIVIDE ( SUM ( Reconciliation[Amount] ), 1000000 )
+		formatString: #,0.0;(#,0.0);0.0
+		displayFolder: 7 Display in ₦m
+		lineageTag: 2745ef1b-c691-5509-a156-4a5184331fcc
+
+	measure 'Bridge Total' =
+			VAR S = SELECTEDVALUE ( 'Bridge Step'[Step No] )
+			VAR L = [Net Sales LY]
+			VAR P = [Price Effect]
+			VAR V = [Volume Effect]
+			VAR M = [Mix Effect]
+			RETURN
+			    DIVIDE ( SWITCH ( S, 1, L, 5, [Net Sales] ), 1000000000 )
+		formatString: 0.0
+		displayFolder: 8 Bridge chart
+		lineageTag: 44c4476d-d1c9-5fe2-bf3a-cbc8308f65a8
+
+	/// Invisible bar that lifts each step to the right height.
+	measure 'Bridge Base' =
+			VAR S = SELECTEDVALUE ( 'Bridge Step'[Step No] )
+			VAR L = [Net Sales LY]
+			VAR P = [Price Effect]
+			VAR V = [Volume Effect]
+			VAR M = [Mix Effect]
+			RETURN
+			    DIVIDE ( SWITCH ( S, 2, MIN ( L, L + P ), 3, MIN ( L + P, L + P + V ), 4, MIN ( L + P + V, L + P + V + M ) ), 1000000000 )
+		formatString: 0.0
+		displayFolder: 8 Bridge chart
+		lineageTag: 75469b56-20a8-50bd-aa4f-91e35d158643
+
+	measure 'Bridge Increase' =
+			VAR S = SELECTEDVALUE ( 'Bridge Step'[Step No] )
+			VAR L = [Net Sales LY]
+			VAR P = [Price Effect]
+			VAR V = [Volume Effect]
+			VAR M = [Mix Effect]
+			VAR X = SWITCH ( S, 2, P, 3, V, 4, M )
+			RETURN
+			    IF ( X > 0, DIVIDE ( X, 1000000000 ) )
+		formatString: +0.0
+		displayFolder: 8 Bridge chart
+		lineageTag: 72dc2a17-b6cf-5b78-9cad-6d69deadbddc
+
+	measure 'Bridge Decrease' =
+			VAR S = SELECTEDVALUE ( 'Bridge Step'[Step No] )
+			VAR L = [Net Sales LY]
+			VAR P = [Price Effect]
+			VAR V = [Volume Effect]
+			VAR M = [Mix Effect]
+			VAR X = SWITCH ( S, 2, P, 3, V, 4, M )
+			RETURN
+			    IF ( X < 0, DIVIDE ( - X, 1000000000 ) )
+		formatString: -0.0
+		displayFolder: 8 Bridge chart
+		lineageTag: b092a526-2090-5fbe-85c7-3ef53cc3cf04
+
+	measure 'Tile Net Sales' =
+			VAR A = ABS ( [Net Sales] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( [Net Sales] < 0, "-", "" ) & T
+		displayFolder: 9 KPI tiles
+		lineageTag: 9718d8c5-14f1-52fe-bee5-58d95bc4053e
+
+	measure 'Note Net Sales' =
+			VAR G = DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] )
+			RETURN
+			    IF ( ISBLANK ( [Net Sales LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 3a51baf7-58cc-5306-a7fa-611d3247f0db
+
+	measure 'Colour Net Sales' = IF ( ISBLANK ( [Net Sales LY] ), "#666666", IF ( [Net Sales] >= [Net Sales LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 851e7bfc-25af-55f0-b2e6-126fdd7c40d8
+
+	measure 'Tile Gross Margin' = FORMAT ( [Gross Margin %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: 511b2d10-0160-568b-92cf-b416bd41a02f
+
+	measure 'Note Gross Margin' =
+			VAR X = ( [Gross Margin %] - [Gross Margin % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Gross Margin % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 880777dc-efe7-59b1-89c1-244855d7b46e
+
+	measure 'Colour Gross Margin' = IF ( ISBLANK ( [Gross Margin % LY] ) || ABS ( ( [Gross Margin %] - [Gross Margin % LY] ) * 100 ) < 0.05, "#666666", IF ( [Gross Margin %] >= [Gross Margin % LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: ea1201d2-87c1-50e0-bafe-2f58bc42b197
+
+	measure 'Tile Receivables' =
+			VAR A = ABS ( [Receivables] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( [Receivables] < 0, "-", "" ) & T
+		displayFolder: 9 KPI tiles
+		lineageTag: cdbdafc5-906e-5fe1-a4b5-14888574cc52
+
+	measure 'Note Receivables' =
+			VAR G = DIVIDE ( [Receivables] - [Receivables LY], [Receivables LY] )
+			RETURN
+			    IF ( ISBLANK ( [Receivables LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 8a59abdb-d395-55df-ae63-0053d28d6442
+
+	measure 'Colour Receivables' = IF ( ISBLANK ( [Receivables LY] ), "#666666", IF ( [Receivables] >= [Receivables LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 72c41494-6e8d-5cc7-834d-ba84338171c7
+
+	measure 'Tile DSO' = FORMAT ( [DSO], "0.0" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: 13340efd-7ab8-5ac9-8ca7-fb48f19735ac
+
+	measure 'Note DSO' =
+			VAR X = ( [DSO] - [DSO LY] ) * 1
+			RETURN
+			    IF ( ISBLANK ( [DSO LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " days on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 1555f896-eaef-5527-a985-df10070b9eac
+
+	measure 'Colour DSO' = IF ( ISBLANK ( [DSO LY] ) || ABS ( ( [DSO] - [DSO LY] ) * 1 ) < 0.05, "#666666", IF ( [DSO] >= [DSO LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: ee674b17-608c-52df-b13b-946477230288
+
+	measure 'Tile Overdue Share' = FORMAT ( [Overdue %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: 3572ab86-71c7-5174-b952-efd4ff625fa4
+
+	measure 'Note Overdue Share' =
+			VAR X = ( [Overdue %] - [Overdue % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Overdue % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 5b91725b-3f7f-570e-8c21-630c22e10cb5
+
+	measure 'Colour Overdue Share' = IF ( ISBLANK ( [Overdue % LY] ) || ABS ( ( [Overdue %] - [Overdue % LY] ) * 100 ) < 0.05, "#666666", IF ( [Overdue %] >= [Overdue % LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 1c19a978-dd9e-5de1-82fa-d30e981c9e22
+
+	measure 'Tile Target' = FORMAT ( [Target Achieved %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: 9d36e47e-a122-52a7-bdb9-ec527c9cc062
+
+	measure 'Note Target' =
+			VAR A = ABS ( [Target Variance] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( ISBLANK ( [Sales Target] ), "No target set", T & IF ( [Target Variance] < 0, " below target", " above target" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 741b3938-938c-5771-9f35-181f11fb2da2
+
+	measure 'Colour Target' = IF ( ISBLANK ( [Sales Target] ), "#666666", IF ( [Target Variance] < 0, "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 5fe5c14d-3c0e-52b8-807e-151657c96cf2
+
+	measure 'Tile Cartons' = FORMAT ( [Cartons Sold], "#,0" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: e74feccd-e189-5ddd-8696-96e2dddde902
+
+	measure 'Note Cartons' =
+			VAR G = DIVIDE ( [Cartons Sold] - [Cartons Sold LY], [Cartons Sold LY] )
+			RETURN
+			    IF ( ISBLANK ( [Cartons Sold LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: b871268d-873b-5d1b-ba81-d3276e44947b
+
+	measure 'Colour Cartons' = IF ( ISBLANK ( [Cartons Sold LY] ), "#666666", IF ( [Cartons Sold] >= [Cartons Sold LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 59dfdcdf-1434-5d79-9ac0-dae582bad0b3
+
+	measure 'Tile Average Invoice' = "₦" & FORMAT ( DIVIDE ( [Average Invoice], 1000000 ), "0.00" ) & "m"
+		displayFolder: 9 KPI tiles
+		lineageTag: fc627977-409d-5067-a177-d4ae9396a412
+
+	measure 'Note Average Invoice' =
+			VAR G = DIVIDE ( [Average Invoice] - [Average Invoice LY], [Average Invoice LY] )
+			RETURN
+			    IF ( ISBLANK ( [Average Invoice LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 910b8ce8-281c-54eb-ae08-6f27c184550f
+
+	measure 'Colour Average Invoice' = IF ( ISBLANK ( [Average Invoice LY] ), "#666666", IF ( [Average Invoice] >= [Average Invoice LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: ef838a65-60b7-563f-915e-dac596a2e956
+
+	measure 'Tile Credit Notes' = FORMAT ( [Credit Notes % of Sales], "0.00%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: b8aac2c8-2830-5a8f-975b-82914fecb0d7
+
+	measure 'Note Credit Notes' =
+			VAR X = ( [Credit Notes % of Sales] - [Credit Notes % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Credit Notes % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.005, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.00" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 6acb0734-55d7-5829-89b8-e3a832d4678a
+
+	measure 'Colour Credit Notes' = IF ( ISBLANK ( [Credit Notes % LY] ) || ABS ( ( [Credit Notes % of Sales] - [Credit Notes % LY] ) * 100 ) < 0.005, "#666666", IF ( [Credit Notes % of Sales] >= [Credit Notes % LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 8c4cf1d3-64f8-5f59-9d65-4e7476c386b9
+
+	measure 'Tile Gross Profit' =
+			VAR A = ABS ( [Gross Profit] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( [Gross Profit] < 0, "-", "" ) & T
+		displayFolder: 9 KPI tiles
+		lineageTag: e9ec6f2a-485f-557c-81b0-21b3b2c5de31
+
+	measure 'Note Gross Profit' =
+			VAR G = DIVIDE ( [Gross Profit] - [Gross Profit LY], [Gross Profit LY] )
+			RETURN
+			    IF ( ISBLANK ( [Gross Profit LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: cae751fc-1b67-529b-a85c-0388cba05eb0
+
+	measure 'Colour Gross Profit' = IF ( ISBLANK ( [Gross Profit LY] ), "#666666", IF ( [Gross Profit] >= [Gross Profit LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: ecbd0571-8dc8-520f-b62f-ed2b4f1b975f
+
+	measure 'Tile Customers' = FORMAT ( [Active Customers], "#,0" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: eb48fb0b-3b4e-505e-8058-3a7cf58bee32
+
+	measure 'Note Customers' =
+			VAR G = DIVIDE ( [Active Customers] - [Active Customers LY], [Active Customers LY] )
+			RETURN
+			    IF ( ISBLANK ( [Active Customers LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 571841e5-f9ef-5e89-83ce-2d73c10ee3a0
+
+	measure 'Colour Customers' = IF ( ISBLANK ( [Active Customers LY] ), "#666666", IF ( [Active Customers] >= [Active Customers LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: fa1bafec-ab7b-5b01-beb0-25b7c08a3357
+
+	measure 'Tile Top 10' = FORMAT ( [Top 10 Customer Share %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: 845eede4-2ef0-5665-a599-414eb2736fa9
+
+	measure 'Note Top 10' =
+			VAR X = ( [Top 10 Customer Share %] - [Top 10 Customer Share % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Top 10 Customer Share % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: b0bc70e7-6359-55ed-9828-ea9f84984679
+
+	measure 'Colour Top 10' = IF ( ISBLANK ( [Top 10 Customer Share % LY] ) || ABS ( ( [Top 10 Customer Share %] - [Top 10 Customer Share % LY] ) * 100 ) < 0.05, "#666666", IF ( [Top 10 Customer Share %] >= [Top 10 Customer Share % LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: f7c13f98-f7f0-56ba-8226-af9f930297ba
+
+	measure 'Tile Discount' = FORMAT ( [Discount %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: 164c10e3-3c88-52ff-8502-2fa51310c357
+
+	measure 'Note Discount' =
+			VAR X = ( [Discount %] - [Discount % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Discount % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.005, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.00" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 76d0073b-2cf1-58c1-9618-2a5c678fcec7
+
+	measure 'Colour Discount' = IF ( ISBLANK ( [Discount % LY] ) || ABS ( ( [Discount %] - [Discount % LY] ) * 100 ) < 0.005, "#666666", IF ( [Discount %] >= [Discount % LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: a236df31-b073-5979-b61b-0f7542c1a8a2
+
+	measure 'Tile Overdue' =
+			VAR A = ABS ( [Overdue] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( [Overdue] < 0, "-", "" ) & T
+		displayFolder: 9 KPI tiles
+		lineageTag: 5535c303-41a1-5c0e-a3e1-0974f599d2e6
+
+	measure 'Note Overdue' =
+			VAR G = DIVIDE ( [Overdue] - [Overdue LY], [Overdue LY] )
+			RETURN
+			    IF ( ISBLANK ( [Overdue LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: b122ae3c-c6a0-526d-8040-5468bc220793
+
+	measure 'Colour Overdue' = IF ( ISBLANK ( [Overdue LY] ), "#666666", IF ( [Overdue] >= [Overdue LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 10853db9-5770-53fd-a769-2d42189868bc
+
+	measure 'Tile Over 90' =
+			VAR A = ABS ( [Over 90 Days] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( [Over 90 Days] < 0, "-", "" ) & T
+		displayFolder: 9 KPI tiles
+		lineageTag: cd48dbcb-e92d-5b84-a63a-7a5cd05791ac
+
+	measure 'Note Over 90' =
+			VAR G = DIVIDE ( [Over 90 Days] - [Over 90 Days LY], [Over 90 Days LY] )
+			RETURN
+			    IF ( ISBLANK ( [Over 90 Days LY] ), "No full year to compare", IF ( G >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( G ), "0.0%" ) & " on last year" )
+		displayFolder: 9 KPI tiles
+		lineageTag: c28210a9-1dd3-51dd-89c2-d48e4c27e104
+
+	measure 'Colour Over 90' = IF ( ISBLANK ( [Over 90 Days LY] ), "#666666", IF ( [Over 90 Days] >= [Over 90 Days LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: a5f9f30d-7ec8-5d53-a902-97d382137b10
+
+	measure 'Tile Unallocated' =
+			VAR A = ABS ( [Unallocated Cash] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    IF ( [Unallocated Cash] < 0, "-", "" ) & T
+		displayFolder: 9 KPI tiles
+		lineageTag: 69ef30ec-4ba8-5052-88da-159b259200a1
+
+	measure 'Note Unallocated' =
+			VAR SnapDate = [Snapshot Date]
+			VAR Twice = - CALCULATE ( SUM ( 'AR Snapshot'[Balance] ), REMOVEFILTERS ( 'Date' ), 'AR Snapshot'[Snapshot Date] = SnapDate, 'AR Snapshot'[Item Type] = "Unallocated cash", 'AR Snapshot'[Is Duplicate] = TRUE () )
+			RETURN
+			    "₦" & FORMAT ( DIVIDE ( Twice, 1000000 ) + 0, "#,0" ) & "m was entered twice"
+		displayFolder: 9 KPI tiles
+		lineageTag: 425bbf38-961c-5dfa-8014-e26e9bd9513a
+
+	measure 'Colour Unallocated' = "#C62F30"
+		displayFolder: 9 KPI tiles
+		lineageTag: 7b3916e6-414c-59c7-99b9-f497c8e1e591
+
+	measure 'Tile Days Late' = FORMAT ( [Average Days Late], "0.0" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: fcfb026d-93f6-5c25-a8b9-30652c1a430d
+
+	measure 'Note Days Late' =
+			VAR X = ( [Average Days Late] - [Average Days Late LY] ) * 1
+			RETURN
+			    IF ( ISBLANK ( [Average Days Late LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " days on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: f3c1ad82-c7a1-5275-ae25-e119ab83db56
+
+	measure 'Colour Days Late' = IF ( ISBLANK ( [Average Days Late LY] ) || ABS ( ( [Average Days Late] - [Average Days Late LY] ) * 1 ) < 0.05, "#666666", IF ( [Average Days Late] >= [Average Days Late LY], "#C62F30", "#0B7A28" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 1393f588-41fe-5059-9a40-311bbbb8e4f2
+
+	measure 'Tile On Time' = FORMAT ( [Paid on Time %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: b4258a50-509f-5353-b880-a0a17425a687
+
+	measure 'Note On Time' =
+			VAR X = ( [Paid on Time %] - [Paid on Time % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Paid on Time % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 93a3bcb1-cf50-597b-85a2-f5f65ac133fd
+
+	measure 'Colour On Time' = IF ( ISBLANK ( [Paid on Time % LY] ) || ABS ( ( [Paid on Time %] - [Paid on Time % LY] ) * 100 ) < 0.05, "#666666", IF ( [Paid on Time %] >= [Paid on Time % LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 9f2019b5-7ec1-58a9-a37c-0891502d40da
+
+	measure 'Tile Effectiveness' = FORMAT ( [Collection Effectiveness %], "0.0%" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: c2568279-6204-593a-a265-0c9f15e18539
+
+	measure 'Note Effectiveness' =
+			VAR X = ( [Collection Effectiveness %] - [Collection Effectiveness % LY] ) * 100
+			RETURN
+			    IF ( ISBLANK ( [Collection Effectiveness % LY] ), "No full year to compare", IF ( ABS ( X ) < 0.05, "No change on last year", IF ( X >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( X ), "0.0" ) & " pts on last year" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: 3aa110d4-b916-57a7-a6c1-0477bc042b95
+
+	measure 'Colour Effectiveness' = IF ( ISBLANK ( [Collection Effectiveness % LY] ) || ABS ( ( [Collection Effectiveness %] - [Collection Effectiveness % LY] ) * 100 ) < 0.05, "#666666", IF ( [Collection Effectiveness %] >= [Collection Effectiveness % LY], "#0B7A28", "#C62F30" ) )
+		displayFolder: 9 KPI tiles
+		lineageTag: c2d615fe-1308-5451-8a0e-442e5bb4c9b6
+
+	measure 'Tile Over Limit' = FORMAT ( [Customers Over Limit], "#,0" ) & ""
+		displayFolder: 9 KPI tiles
+		lineageTag: a801228e-1580-5f33-a9bc-58ae2aee86f3
+
+	measure 'Note Over Limit' =
+			VAR A = ABS ( [Amount Over Limit] )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    T & " above their limits"
+		displayFolder: 9 KPI tiles
+		lineageTag: 0f41035b-ce05-52c0-9193-c88b651e641d
+
+	measure 'Colour Over Limit' = "#C62F30"
+		displayFolder: 9 KPI tiles
+		lineageTag: b5ea2832-9160-5d69-bece-deb700e376cc
+
+	measure 'Tile Cash Release' =
+			VAR A = ABS ( [Overdue] / 2 )
+			VAR T = SWITCH ( TRUE (), A >= 1000000000, "₦" & FORMAT ( A / 1000000000, "0.0" ) & "bn", A >= 1000000, "₦" & FORMAT ( A / 1000000, "#,0" ) & "m", "₦" & FORMAT ( A, "#,0" ) )
+			RETURN
+			    T
+		displayFolder: 9 KPI tiles
+		lineageTag: 73030caf-f7bb-5a3a-9705-e88a9b75f002
+
+	measure 'Note Cash Release' = "If overdue debt were halved"
+		displayFolder: 9 KPI tiles
+		lineageTag: 7bed7d77-8790-5a0a-8774-c5a06f670ce3
+
+	measure 'Colour Cash Release' = "#666666"
+		displayFolder: 9 KPI tiles
+		lineageTag: 2f48504b-dcd3-55ee-a0d7-650d281e65dc
+
+	measure 'Tile Subledger' = "₦" & FORMAT ( DIVIDE ( [Subledger Balance], 1000000 ), "#,0" ) & "m"
+		displayFolder: 9 KPI tiles
+		lineageTag: 2efdb9c8-a2b8-5b5c-8788-fe1391fdb0bc
+
+	measure 'Note Subledger' = "Before corrections"
+		displayFolder: 9 KPI tiles
+		lineageTag: f3f0c452-2e03-50ce-a194-24e8c372176c
+
+	measure 'Colour Subledger' = "#666666"
+		displayFolder: 9 KPI tiles
+		lineageTag: 27bb72a9-583c-5f0c-830c-41d11d94ea2f
+
+	measure 'Tile GL' = "₦" & FORMAT ( DIVIDE ( [GL Control Balance], 1000000 ), "#,0" ) & "m"
+		displayFolder: 9 KPI tiles
+		lineageTag: 907dec61-229f-5ec2-9a73-80f46ddcaad6
+
+	measure 'Note GL' = "Account 1200"
+		displayFolder: 9 KPI tiles
+		lineageTag: c54f3a32-8769-5833-997d-13e3238dbeba
+
+	measure 'Colour GL' = "#666666"
+		displayFolder: 9 KPI tiles
+		lineageTag: d391d588-d4d9-560d-baaa-769a1c2dbf54
+
+	measure 'Tile Difference' = "₦" & FORMAT ( DIVIDE ( [Ledger Difference], 1000000 ), "0.0" ) & "m"
+		displayFolder: 9 KPI tiles
+		lineageTag: 02b8d88a-c88d-5e24-a241-fbbaec11d7c9
+
+	measure 'Note Difference' = SUM ( Reconciliation[Documents] ) & " documents"
+		displayFolder: 9 KPI tiles
+		lineageTag: bc229199-e1e1-5e47-bb1c-a43dfba12efe
+
+	measure 'Colour Difference' = "#666666"
+		displayFolder: 9 KPI tiles
+		lineageTag: c6ec1e2a-8c64-5847-85e5-e1267c4d8aad
+
+	measure 'Tile Unexplained' = "₦" & FORMAT ( [Unexplained Difference], "#,0.00" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 8b624f9e-dc32-54e4-a826-c08f4870a517
+
+	measure 'Note Unexplained' = IF ( ABS ( [Unexplained Difference] ) < 0.005, "✔ Fully reconciled", "✖ Needs work" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 0a7e5e48-7528-5444-a29c-dcf1a5bcbfb2
+
+	measure 'Colour Unexplained' = IF ( ABS ( [Unexplained Difference] ) < 0.005, "#0B7A28", "#C62F30" )
+		displayFolder: 9 KPI tiles
+		lineageTag: 09716037-e188-5f3b-ab75-ad4b23812b65
+
+	measure 'Tile ECL' = "₦" & FORMAT ( DIVIDE ( [Expected Credit Loss Total], 1000000 ), "0.0" ) & "m"
+		displayFolder: 9 KPI tiles
+		lineageTag: e45df5f1-4d2e-5c48-baf1-8d100edba6f5
+
+	measure 'Note ECL' = FORMAT ( [Loss Coverage %], "0.00%" ) & " of debt assessed"
+		displayFolder: 9 KPI tiles
+		lineageTag: 8b8d3541-b6ca-53a0-88a5-a1c8628dc81c
+
+	measure 'Colour ECL' = "#666666"
+		displayFolder: 9 KPI tiles
+		lineageTag: fff1f5ee-3b7e-59ea-8078-4a32958fedaa
+
+	measure 'Headline Executive' =
+			VAR G = [Sales Growth %]
+			RETURN
+			    "Sales were ₦" & FORMAT ( ABS ( [Net Sales] ) / 1000000000, "0.0" ) & "bn"
+			        & IF ( ISBLANK ( G ), "", IF ( G >= 0, ", up ", ", down " ) & FORMAT ( ABS ( G ), "0%" ) & " on last year" )
+			        & ", but " & FORMAT ( [Overdue %], "0%" ) & " of customer debt is overdue."
+		displayFolder: 6 Headlines
+		lineageTag: c3653219-02eb-58ab-931c-86bdf1e7d322
+
+	measure 'Headline Sales' = IF ( ISBLANK ( [Sales Target] ), "No target was set for this period.", "Sales reached " & FORMAT ( [Target Achieved %], "0.0%" ) & " of target, " & IF ( [Target Variance] < 0, "₦" & FORMAT ( ABS ( [Target Variance] ) / 1000000000, "0.0" ) & "bn" & " short.", "₦" & FORMAT ( ABS ( [Target Variance] ) / 1000000000, "0.0" ) & "bn" & " ahead." ) )
+		displayFolder: 6 Headlines
+		lineageTag: a1c19324-e9ba-5485-910e-8e5b3496f48a
+
+	measure 'Headline Customers' = IF ( [Top 10 Customer Share %] < 0.25, "Sales are well spread: the", "The" ) & " ten largest customers bring in " & FORMAT ( [Top 10 Customer Share %], "0%" ) & "."
+		displayFolder: 6 Headlines
+		lineageTag: 895f2e71-c7bf-560a-b059-681f6f7678d8
+
+	measure 'Headline Ageing' =
+			VAR W = TOPN ( 1, VALUES ( Branch[Branch] ), [Overdue %] )
+			RETURN
+			    CONCATENATEX ( W, Branch[Branch] ) & " has the highest overdue share, at " & FORMAT ( MAXX ( W, [Overdue %] ), "0%" ) & " of its debt."
+		displayFolder: 6 Headlines
+		lineageTag: a8ca43f6-6a95-5f81-9415-65ede887465d
+
+	measure 'Headline Collections' =
+			VAR W = TOPN ( 1, VALUES ( Branch[Branch] ), [Average Days Late] )
+			VAR B = MAXX ( W, [Average Days Late LY] )
+			RETURN
+			    CONCATENATEX ( W, Branch[Branch] ) & " customers pay " & FORMAT ( MAXX ( W, [Average Days Late] ), "0" ) & " days late on average" & IF ( ISBLANK ( B ), ".", ", against " & FORMAT ( B, "0" ) & " last year." )
+		displayFolder: 6 Headlines
+		lineageTag: 6b97a094-d9a2-51d2-b9f1-ed8760c068ba
+
+	measure 'Headline Controls' = "The ₦" & FORMAT ( DIVIDE ( [Ledger Difference], 1000000 ), "0.0" ) & "m gap between the subledger and the GL is " & IF ( ABS ( [Unexplained Difference] ) < 0.005, "fully explained by " & SUM ( Reconciliation[Documents] ) & " documents.", "not fully explained yet." )
+		displayFolder: 6 Headlines
+		lineageTag: 8e417d3d-f95b-5833-a712-7c1e9029d034
+
+	measure 'Title Sales Trend' =
+			VAR T = ADDCOLUMNS ( VALUES ( 'Date'[Month Sort] ), "@N", [Net Sales], "@L", [Net Sales LY] )
+			VAR F = FILTER ( T, NOT ISBLANK ( [@L] ) )
+			RETURN
+			    IF ( COUNTROWS ( F ) = 0, "Monthly net sales", "Sales beat last year in " & COUNTROWS ( FILTER ( F, [@N] > [@L] ) ) + 0 & " of " & COUNTROWS ( F ) & " months" )
+		displayFolder: 6 Headlines
+		lineageTag: eda1977e-72f2-5004-b4ef-400593626704
+
+	measure 'Title DSO' = "Late payment adds " & FORMAT ( [DSO] - [Best Possible DSO], "0" ) & " days to DSO"
+		displayFolder: 6 Headlines
+		lineageTag: 53e180fc-b5c0-5e4e-8a5f-5661a21d0870
+
+	measure 'Title Scorecard' =
+			VAR W = TOPN ( 1, VALUES ( Branch[Branch] ), [Overdue %] )
+			VAR A = MAXX ( W, [Target Achieved %] )
+			RETURN
+			    CONCATENATEX ( W, Branch[Branch] ) & IF ( ISBLANK ( A ), " has", " reached " & FORMAT ( A, "0%" ) & " of target, " & IF ( A >= 1, "but", "and" ) ) & " " & FORMAT ( MAXX ( W, [Overdue %] ), "0%" ) & " of its debt " & IF ( ISBLANK ( A ), "overdue", "is overdue" )
+		displayFolder: 6 Headlines
+		lineageTag: 39095781-ad05-553b-807e-bbec2f7b9d72
+
+	measure 'Title Target' =
+			VAR T = ADDCOLUMNS ( VALUES ( 'Date'[Month Sort] ), "@N", [Net Sales], "@T", [Sales Target] )
+			VAR F = FILTER ( T, NOT ISBLANK ( [@T] ) )
+			RETURN
+			    "Sales met target in " & COUNTROWS ( FILTER ( F, [@N] >= [@T] ) ) + 0 & " of " & COUNTROWS ( F ) + 0 & " months"
+		displayFolder: 6 Headlines
+		lineageTag: d7d5ac7e-4510-5192-b128-1cce8bff6046
+
+	measure 'Title Bridge' = IF ( ISBLANK ( [Net Sales LY] ), "No full year to compare", "Volume " & IF ( [Volume Effect] >= 0, "added", "cost" ) & " ₦" & FORMAT ( ABS ( [Volume Effect] ) / 1000000000, "0.0" ) & "bn" & ", price ₦" & FORMAT ( ABS ( [Price Effect] ) / 1000000000, "0.0" ) & "bn" )
+		displayFolder: 6 Headlines
+		lineageTag: 5d4dbe87-6ca0-51e3-8b35-dfbcd0b1452c
+
+	measure 'Title Variance' =
+			VAR W = TOPN ( 1, VALUES ( Branch[Branch] ), [Target Variance], ASC )
+			VAR X = MINX ( W, [Target Variance] )
+			RETURN
+			    CONCATENATEX ( W, Branch[Branch] ) & IF ( X < 0, " is ₦" & FORMAT ( ABS ( X ) / 1000000000, "0.0" ) & "bn" & " short of target", " is ahead of target" )
+		displayFolder: 6 Headlines
+		lineageTag: 16c5083d-7eb5-5523-a6f7-307fedf67bed
+
+	measure 'Title Margin' =
+			VAR F = CALCULATE ( [Gross Margin %], FILTER ( VALUES ( 'Date'[Month Sort] ), 'Date'[Month Sort] = MINX ( VALUES ( 'Date'[Month Sort] ), 'Date'[Month Sort] ) ) )
+			VAR L = CALCULATE ( [Gross Margin %], FILTER ( VALUES ( 'Date'[Month Sort] ), 'Date'[Month Sort] = MAXX ( VALUES ( 'Date'[Month Sort] ), 'Date'[Month Sort] ) ) )
+			RETURN
+			    "Margin moved from " & FORMAT ( F, "0.0%" ) & " to " & FORMAT ( L, "0.0%" )
+		displayFolder: 6 Headlines
+		lineageTag: 9cc714d4-6f8c-5ddf-8429-13acf9be4e52
+
+	measure 'Title Top Customers' =
+			VAR W = TOPN ( 1, VALUES ( Customer[Customer Group] ), [Net Sales] )
+			RETURN
+			    "The largest customer is only " & FORMAT ( DIVIDE ( MAXX ( W, [Net Sales] ), CALCULATE ( [Net Sales], REMOVEFILTERS ( Customer ) ) ), "0.0%" ) & " of sales"
+		displayFolder: 6 Headlines
+		lineageTag: 736712f1-d796-59fb-b58c-8429503dd580
+
+	measure 'Title Categories' =
+			VAR T = ADDCOLUMNS ( VALUES ( Product[Category] ), "@S", [Share of Sales %], "@P", [Share of Profit %] )
+			VAR W = TOPN ( 1, T, [@P] - [@S], ASC )
+			RETURN
+			    CONCATENATEX ( W, Product[Category] ) & ": " & FORMAT ( MAXX ( W, [@S] ), "0.0%" ) & " of sales, only " & FORMAT ( MAXX ( W, [@P] ), "0.0%" ) & " of profit"
+		displayFolder: 6 Headlines
+		lineageTag: 221a9c60-310f-5f80-82c5-2b97ca4bcec2
+
+	measure 'Title Channels' =
+			VAR W = TOPN ( 1, VALUES ( Customer[Channel] ), [Net Sales] )
+			RETURN
+			    CONCATENATEX ( W, Customer[Channel] ) & " is the biggest channel, " & FORMAT ( DIVIDE ( MAXX ( W, [Net Sales] ), [Net Sales] ), "0%" ) & " of sales"
+		displayFolder: 6 Headlines
+		lineageTag: da2e8f66-e3e4-5e80-a907-f649ca22dcc6
+
+	measure 'Title Buckets' = FORMAT ( DIVIDE ( [Not Yet Due], [Receivables] ), "0%" ) & " is not yet due, " & FORMAT ( DIVIDE ( [Over 90 Days], [Receivables] ), "0.0%" ) & " is over 90 days late"
+		displayFolder: 6 Headlines
+		lineageTag: d0ecb4ad-352e-56a8-a274-bc558706bcd3
+
+	measure 'Title Balance Trend' =
+			VAR G = DIVIDE ( [Receivables] - [Receivables LY], [Receivables LY] )
+			RETURN
+			    IF ( ISBLANK ( G ), "Receivables at month end", "Receivables " & IF ( G >= 0, "rose ", "fell " ) & FORMAT ( ABS ( G ), "0%" ) & " in a year" )
+		displayFolder: 6 Headlines
+		lineageTag: f1ef55f6-64b1-5f35-a58b-e55d9b2a8736
+
+	measure 'Title Overdue Trend' =
+			VAR T = ADDCOLUMNS ( VALUES ( 'Date'[Month] ), "@O", [Overdue %] )
+			VAR W = TOPN ( 1, T, [@O] )
+			RETURN
+			    "Overdue share peaked at " & FORMAT ( MAXX ( W, [@O] ), "0%" ) & " in " & CONCATENATEX ( W, 'Date'[Month] )
+		displayFolder: 6 Headlines
+		lineageTag: 834e2ec4-c35a-5f2e-b546-2434da41d9f1
+
+	measure 'Title Late Trend' =
+			VAR LastM = MAX ( 'Date'[Month Sort] )
+			VAR T = ADDCOLUMNS ( VALUES ( Branch[Branch] ), "@D", CALCULATE ( [Average Days Late], 'Date'[Month Sort] = LastM ) )
+			VAR W = TOPN ( 1, T, [@D] )
+			RETURN
+			    CONCATENATEX ( W, Branch[Branch] ) & " customers paid " & FORMAT ( MAXX ( W, [@D] ), "0" ) & " days late in the last month"
+		displayFolder: 6 Headlines
+		lineageTag: 14704d2f-006e-564c-a2ed-84354cdf7c8a
+
+	measure 'Title Late Channel' =
+			VAR W = TOPN ( 1, VALUES ( Customer[Channel] ), [Average Days Late] )
+			RETURN
+			    CONCATENATEX ( W, Customer[Channel] ) & " customers pay latest, by " & FORMAT ( MAXX ( W, [Average Days Late] ), "0" ) & " days"
+		displayFolder: 6 Headlines
+		lineageTag: e75c7324-ab40-583f-b2f6-ef2dafe6a533
+
+	measure 'Title Call List' =
+			VAR T25 = TOPN ( 25, VALUES ( Customer[Customer] ), [Overdue] )
+			RETURN
+			    "Call these 25 first: they hold " & FORMAT ( DIVIDE ( CALCULATE ( [Overdue], T25 ), CALCULATE ( [Overdue], REMOVEFILTERS ( Customer ) ) ), "0%" ) & " of overdue debt"
+		displayFolder: 6 Headlines
+		lineageTag: be59ecd9-d9d4-5493-a136-d34f18d28496
+
+	measure 'Rail Date' = "Balances at " & FORMAT ( [Snapshot Date], "d MMM yyyy" )
+		displayFolder: 6 Headlines
+		lineageTag: 82fdec1f-a367-5420-b8c0-0e8c1916e7ca
+
+	measure 'Selected Customer' = SELECTEDVALUE ( Customer[Customer], "Right-click a customer and choose Drill through" )
+		displayFolder: 6 Headlines
+		lineageTag: fb0f603d-ae06-5217-b51b-63fc550aa383
+
+	measure 'Selected Customer Detail' = IF ( HASONEVALUE ( Customer[Customer] ), SELECTEDVALUE ( Customer[Channel], "Several channels" ) & "  |  " & SELECTEDVALUE ( Customer[Payment Terms Days] ) & "-day terms  |  Credit limit ₦" & FORMAT ( DIVIDE ( [Credit Limit Total], 1000000 ), "#,0.0" ) & "m, " & FORMAT ( [Credit Limit Used %], "0%" ) & " used" )
+		displayFolder: 6 Headlines
+		lineageTag: 0d958af3-5579-5cea-b646-534c85f3f77b
+
+	measure 'Colour Growth' = IF ( [Sales Growth %] < 0, "#C62F30", "#191919" )
+		displayFolder: A Colour rules
+		lineageTag: 7fbc68ec-32c1-5804-8782-a01b0e581d38
+
+	measure 'Colour Achieved' = IF ( [Target Achieved %] < 0.95, "#C62F30", IF ( [Target Achieved %] >= 1, "#0B7A28", "#191919" ) )
+		displayFolder: A Colour rules
+		lineageTag: c261e2aa-2db4-5bd8-8b82-4101c40dc979
+
+	measure 'Colour Variance Bar' = IF ( [Target Variance] < 0, "#DC3C3D", "#00A383" )
+		displayFolder: A Colour rules
+		lineageTag: 45ca5757-11cb-5886-b54c-becedc5fa4b1
+
+	/// Shades branches or customers with 40% or more overdue.
+	measure 'Fill Overdue Share' = SWITCH ( TRUE (), [Overdue %] >= 0.5, "#F9C9BD", [Overdue %] >= 0.4, "#FCE3DB", "#FFFFFF" )
+		displayFolder: A Colour rules
+		lineageTag: 0e137e5c-0145-519f-bcfa-6cd4adb78e17
+
+	measure 'Fill Days Late Change' = SWITCH ( TRUE (), [Days Late Change] >= 10, "#F9C9BD", [Days Late Change] >= 5, "#FCE3DB", "#FFFFFF" )
+		displayFolder: A Colour rules
+		lineageTag: 3d78aa02-37c5-5945-822f-526bef68bfc3
+
+	measure 'Fill Limit Used' = SWITCH ( TRUE (), [Credit Limit Used %] > 1.2, "#F9C9BD", [Credit Limit Used %] > 1, "#FCE3DB", "#FFFFFF" )
+		displayFolder: A Colour rules
+		lineageTag: c5e6de05-8b08-57a5-a52e-5b98deb8f682
+
+	/// Shades overdue buckets by their share of the branch balance.
+	measure 'Fill Ageing' =
+			VAR BranchTotal = CALCULATE ( [Receivables], REMOVEFILTERS ( 'AR Snapshot'[Ageing Bucket], 'AR Snapshot'[Ageing Sort] ) )
+			VAR S = DIVIDE ( [Receivables], BranchTotal )
+			VAR IsLate = MIN ( 'AR Snapshot'[Ageing Sort] ) >= 2 && HASONEVALUE ( 'AR Snapshot'[Ageing Bucket] )
+			RETURN
+			    IF ( NOT IsLate, "#FFFFFF", SWITCH ( TRUE (), S >= 0.3, "#F6B09E", S >= 0.2, "#F9C9BD", S >= 0.05, "#FCE3DB", "#FFFFFF" ) )
+		displayFolder: A Colour rules
+		lineageTag: 26993b62-cad3-5d5b-84a7-59f3055d03c7
+
+	measure 'Trend Sales' =
+			VAR Pts = ADDCOLUMNS ( VALUES ( 'Date'[Month Sort] ), "@V", [Net Sales] )
+			VAR N = COUNTROWS ( Pts )
+			VAR Lo = MINX ( Pts, [@V] )
+			VAR Hi = MAXX ( Pts, [@V] )
+			VAR Xy = ADDCOLUMNS ( Pts, "@X", 4 + DIVIDE ( RANKX ( Pts, 'Date'[Month Sort], , ASC ) - 1, N - 1 ) * 90, "@Y", 22 - DIVIDE ( [@V] - Lo, Hi - Lo ) * 18 )
+			VAR Line = CONCATENATEX ( Xy, FORMAT ( [@X], "0.0", "en-US" ) & "," & FORMAT ( [@Y], "0.0", "en-US" ), " ", 'Date'[Month Sort], ASC )
+			VAR EndY = MAXX ( TOPN ( 1, Xy, 'Date'[Month Sort] ), [@Y] )
+			RETURN
+			    IF ( N > 1 && NOT ISBLANK ( Hi ), "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26'><polyline fill='none' stroke='%23257DE0' stroke-width='2' stroke-linejoin='round' points='" & Line & "'/><circle cx='94' cy='" & FORMAT ( EndY, "0.0", "en-US" ) & "' r='3' fill='%23257DE0'/></svg>" )
+		displayFolder: B Sparklines
+		lineageTag: 8c84064a-3ce3-5016-998c-628944c0147f
+		dataCategory: ImageUrl
+
+	measure 'Trend Days Late' =
+			VAR Pts = ADDCOLUMNS ( VALUES ( 'Date'[Month Sort] ), "@V", [Average Days Late] )
+			VAR N = COUNTROWS ( Pts )
+			VAR Lo = MINX ( Pts, [@V] )
+			VAR Hi = MAXX ( Pts, [@V] )
+			VAR Xy = ADDCOLUMNS ( Pts, "@X", 4 + DIVIDE ( RANKX ( Pts, 'Date'[Month Sort], , ASC ) - 1, N - 1 ) * 90, "@Y", 22 - DIVIDE ( [@V] - Lo, Hi - Lo ) * 18 )
+			VAR Line = CONCATENATEX ( Xy, FORMAT ( [@X], "0.0", "en-US" ) & "," & FORMAT ( [@Y], "0.0", "en-US" ), " ", 'Date'[Month Sort], ASC )
+			VAR EndY = MAXX ( TOPN ( 1, Xy, 'Date'[Month Sort] ), [@Y] )
+			RETURN
+			    IF ( N > 1 && NOT ISBLANK ( Hi ), "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26'><polyline fill='none' stroke='%23F47230' stroke-width='2' stroke-linejoin='round' points='" & Line & "'/><circle cx='94' cy='" & FORMAT ( EndY, "0.0", "en-US" ) & "' r='3' fill='%23F47230'/></svg>" )
+		displayFolder: B Sparklines
+		lineageTag: e72a3f37-2e86-57b2-a319-9662652313b8
+		dataCategory: ImageUrl
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: dba25c5f-cf32-52f1-aa40-841844667b54
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

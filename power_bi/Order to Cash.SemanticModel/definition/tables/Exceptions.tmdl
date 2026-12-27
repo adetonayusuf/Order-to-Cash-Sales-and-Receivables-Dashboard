@@ -1,0 +1,53 @@
+table Exceptions
+	lineageTag: 2e5932cb-5e52-5420-8e0f-45a362c179a9
+
+	column 'Item No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 528f0cba-941a-5349-ac88-f48538f3a78a
+		summarizeBy: none
+		sourceColumn: item_no
+
+	column Exception
+		dataType: string
+		lineageTag: 1aec425f-ba6d-5c3e-98bb-10d2f4185414
+		summarizeBy: none
+		sourceColumn: exception
+		sortByColumn: 'Item No'
+
+	column Records
+		dataType: int64
+		formatString: 0
+		lineageTag: bbe356be-f962-5a90-9fcf-c5c7219c98c8
+		summarizeBy: none
+		sourceColumn: records
+
+	column Value
+		dataType: decimal
+		formatString: #,0;(#,0);""
+		lineageTag: f6067f4d-d01e-5145-af9c-06d160a6786c
+		summarizeBy: none
+		sourceColumn: value_ngn
+
+	column 'Effect on AR'
+		dataType: string
+		lineageTag: 0a79b2ca-1be8-5274-8949-a302346baafe
+		summarizeBy: none
+		sourceColumn: effect_on_ar
+
+	column Action
+		dataType: string
+		lineageTag: 6886cbf0-4711-521c-b007-1775afbc173d
+		summarizeBy: none
+		sourceColumn: action
+
+	partition Exceptions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "exceptions"]}[Data]
+				in
+				    Data
+

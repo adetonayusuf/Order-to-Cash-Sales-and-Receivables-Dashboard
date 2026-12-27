@@ -1,0 +1,21 @@
+﻿call_order,customer,branch_name,channel,owed_ngn_m,overdue_ngn_m,oldest_days_overdue,has_open_dispute
+1,Silverleaf Supermarket Fagge Ltd,Kano,Supermarket,285.3,149.1,958,True
+2,Redcliff Merchants Ajah Ltd,Lagos Island,Wholesaler,234.0,135.7,157,True
+3,Harmattan Trading Fagge Ltd,Kano,Key Distributor,223.2,114.3,206,True
+4,Harmattan Ventures Oyo Ltd,Ibadan,Wholesaler,105.0,93.1,52,False
+5,Amberton Global Supplies Ogbomoso Ltd,Ibadan,Key Distributor,214.8,90.0,73,False
+6,Springvale Distribution Kubwa Ltd,Abuja,Key Distributor,136.1,81.1,1140,True
+7,Lakemont Mart Sabon Gari Ltd,Kano,Supermarket,91.0,66.7,1045,True
+8,Bluecrest Merchants Sabon Gari Ltd,Kano,Wholesaler,65.3,52.7,147,True
+9,Cedarpoint Merchants Fagge Ltd,Kano,Wholesaler,62.3,46.2,946,True
+10,Morningstar Mart Ajah Ltd,Lagos Island,Supermarket,61.2,46.0,24,False
+11,Eastmoor Supermarket Sabon Gari Ltd,Kano,Supermarket,59.7,44.0,145,True
+12,Cedarpoint Ventures Ogbomoso Ltd,Ibadan,Wholesaler,43.7,43.7,83,False
+13,Springvale Mart Nasarawa Ltd,Kano,Supermarket,66.5,43.6,1029,True
+14,Stonebay Distribution Garki Ltd,Abuja,Key Distributor,231.7,42.0,1095,True
+15,Oakmere Trading Nasarawa Ltd,Kano,Key Distributor,91.9,40.4,24,False
+16,Fairwell Global Supplies Bichi Ltd,Kano,Key Distributor,67.1,39.9,23,False
+17,Goldmarsh Ventures Marina Ltd,Lagos Island,Wholesaler,50.8,39.7,733,True
+18,Crestline Superstores Nasarawa Ltd,Kano,Supermarket,59.0,39.4,1090,True
+19,Highmark Schools Marina Ltd,Lagos Island,Institution,82.3,37.3,853,True
+20,Harmattan Superstores Trans Amadi Ltd,Port Harcourt,Supermarket,69.1,36.4,12,False

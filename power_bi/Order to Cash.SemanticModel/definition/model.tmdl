@@ -1,0 +1,29 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'AR Movements'
+ref table 'AR Snapshot'
+ref table Branch
+ref table 'Bridge Step'
+ref table 'Credit Loss'
+ref table 'Credit Notes'
+ref table Customer
+ref table Date
+ref table Exceptions
+ref table Journals
+ref table Payments
+ref table Product
+ref table Reconciliation
+ref table Sales
+ref table 'Sales Rep'
+ref table Targets
+ref table _Measures
+

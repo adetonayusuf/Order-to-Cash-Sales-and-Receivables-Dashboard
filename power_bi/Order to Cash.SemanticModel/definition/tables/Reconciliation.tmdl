@@ -1,0 +1,48 @@
+table Reconciliation
+	lineageTag: 9975a967-273d-53fe-ad5e-b4a4506078eb
+
+	column 'Line No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 94be1ab3-bd62-55cf-baf1-cf6a6c609271
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column Description
+		dataType: string
+		lineageTag: 103a2e9b-e6fc-53df-bfaa-862424ed18eb
+		summarizeBy: none
+		sourceColumn: description
+		sortByColumn: 'Line No'
+
+	column Documents
+		dataType: int64
+		formatString: 0
+		lineageTag: ff3a4a2a-fe19-531e-850a-5ef41d9c9c2f
+		summarizeBy: none
+		sourceColumn: documents
+
+	column Amount
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 6bb5013e-1e63-5a9d-a790-1b57e36beede
+		summarizeBy: none
+		sourceColumn: amount
+
+	column 'Gross Value'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 2d69ef56-643b-5cfe-a03c-b8d8ae36b2cc
+		summarizeBy: none
+		sourceColumn: gross_value
+
+	partition Reconciliation = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "reconciliation"]}[Data]
+				in
+				    Data
+

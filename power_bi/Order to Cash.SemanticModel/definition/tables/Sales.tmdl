@@ -1,0 +1,112 @@
+table Sales
+	lineageTag: 9003a2dd-cb90-5791-9fac-dfa6d2cf542e
+
+	column 'Invoice No'
+		dataType: string
+		lineageTag: cf6be372-23d5-56e0-a37f-c8596b2959ed
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+	column 'Invoice Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 3286f546-73ed-5e69-ab30-43feb82405fa
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e2a1b56-3b36-5c97-87b9-d18bd3731555
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa0eebc9-4c17-5f9d-9d83-36a46d72b7f6
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5047d2a2-304e-57d8-a2bc-98ca8d3fa913
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column 'Rep Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1cba713-bea3-5bb2-b415-3f38bd7fa52f
+		summarizeBy: none
+		sourceColumn: rep_key
+
+	column 'Quantity Ordered'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92427253-027e-5b75-adfc-6b2ef249bbf3
+		summarizeBy: none
+		sourceColumn: qty_ordered
+
+	column 'Quantity Invoiced'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 53d380e2-3e41-5e6e-b41f-28b490a60347
+		summarizeBy: none
+		sourceColumn: qty_invoiced
+
+	column 'Gross Sales Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 59f9e7a4-46dc-597b-9fef-7d0af68195a4
+		summarizeBy: none
+		sourceColumn: gross_sales
+
+	column 'Discount Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 929863b9-106d-5cf2-94e1-765f915ec0a0
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+	column 'Net Sales Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: f4fe2755-f208-58fd-bdce-e736d531fb24
+		summarizeBy: none
+		sourceColumn: net_sales
+
+	column 'Cost Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 90d32909-d211-507d-b1af-3e0f19bdd592
+		summarizeBy: none
+		sourceColumn: cost_of_sales
+
+	column 'Is Duplicate'
+		dataType: boolean
+		lineageTag: 06a52ac8-1394-5928-819c-92aba60882e0
+		summarizeBy: none
+		sourceColumn: is_duplicate
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "sales"]}[Data]
+				in
+				    Data
+

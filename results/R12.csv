@@ -1,0 +1,4 @@
+﻿risk_group,customers,owed_ngn_m,overdue_ngn_m,share_of_debt_pct
+1 High,34,1528.0,947.9,16.0
+2 Medium,160,3721.4,1859.9,39.0
+3 Low,182,4301.2,639.7,45.0

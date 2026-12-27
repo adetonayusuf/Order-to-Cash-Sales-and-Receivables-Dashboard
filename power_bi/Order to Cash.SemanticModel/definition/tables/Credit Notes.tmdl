@@ -1,0 +1,64 @@
+table 'Credit Notes'
+	lineageTag: 4299b94f-c5b4-58c0-b64e-2cf38b27e307
+
+	column 'Credit Note No'
+		dataType: string
+		lineageTag: 1db13558-6543-54b2-a4fd-d390acdd7e41
+		summarizeBy: none
+		sourceColumn: credit_note_no
+
+	column 'Credit Note Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: fbb4a9bd-b349-56ff-824e-bc7340f35f47
+		summarizeBy: none
+		sourceColumn: credit_note_date
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd8a8bc9-9edb-5b9b-8a46-f9d423cff974
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ba74417-300f-5d82-8b83-6312b9b2a39a
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e954b92c-8546-5ca7-a34e-047de57be0b9
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column Reason
+		dataType: string
+		lineageTag: 6096ac8f-ee0f-5dad-803d-8c4848b832f0
+		summarizeBy: none
+		sourceColumn: reason
+
+	column 'Credit Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 6a3b570d-001e-5901-bcfc-b79ddce5740e
+		summarizeBy: none
+		sourceColumn: net_credit
+
+	partition 'Credit Notes' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "credit_notes"]}[Data]
+				in
+				    Data
+

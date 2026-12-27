@@ -1,0 +1,26 @@
+table 'Sales Rep'
+	lineageTag: 4971ba2e-d8eb-5d9c-8071-d09d9ca29bb6
+
+	column 'Rep Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3802c625-edf7-52cf-b98d-df80e0e3ae2b
+		summarizeBy: none
+		sourceColumn: rep_key
+
+	column 'Sales Rep'
+		dataType: string
+		lineageTag: b9424b77-4618-58a7-aff8-7f38b49c57bf
+		summarizeBy: none
+		sourceColumn: rep_name
+
+	partition 'Sales Rep' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "sales_rep"]}[Data]
+				in
+				    Data
+

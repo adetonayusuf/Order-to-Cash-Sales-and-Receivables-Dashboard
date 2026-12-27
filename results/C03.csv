@@ -1,0 +1,10 @@
+﻿item_no,exception,records,value_ngn,effect_on_ar,action
+1,Duplicate invoices,45,145187051.71,Overstated,Cancel the second invoice
+2,Duplicate receipts,30,203141955.62,Understated,Reverse the second entry after checking the bank statement
+3,VAT missing on taxable products,120,5248200.06,Understated,Bill the VAT to the customer
+4,Invoiced below approved price,272,21244989.45,Review,Confirm approval or rebill the shortfall
+5,Invoiced above approved price,108,5618651.55,Review,Likely dispute: confirm or credit the excess
+6,Billed more than ordered,150,16621547.50,Review,"Check the delivery note, then credit if needed"
+7,Header does not equal lines,25,850000.00,Review,Correct the invoice total
+8,Cash on the wrong customer,15,38105473.35,None in total,Move the cash to the right account
+9,Delivered in the month after invoice,60,159045449.50,Timing,Recognise revenue in the month of delivery

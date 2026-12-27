@@ -1,0 +1,62 @@
+table 'AR Movements'
+	lineageTag: 78a31af9-9373-595c-a5e3-70ddee0ac5f9
+
+	column 'Document No'
+		dataType: string
+		lineageTag: 210660ae-8352-5dce-b1c8-006249825ab4
+		summarizeBy: none
+		sourceColumn: document_no
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: dd3bd0f3-3355-531d-840d-151a02765061
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column 'Transaction Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 0c205044-db73-5c51-8d73-380ef955c5b8
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c32f97c3-f433-58fa-b9fd-0251f194f8d8
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 34dd7924-04b8-5ed6-8af6-2c3b177cf812
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column Amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 0a1f7a23-c349-55aa-9cdd-e9c4d8841717
+		summarizeBy: none
+		sourceColumn: amount
+
+	column 'Is Duplicate'
+		dataType: boolean
+		lineageTag: 41b90f7c-7be4-514d-9edd-40388b1044d1
+		summarizeBy: none
+		sourceColumn: is_duplicate
+
+	partition 'AR Movements' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "ar_movements"]}[Data]
+				in
+				    Data
+

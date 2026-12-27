@@ -1,0 +1,9 @@
+﻿line_no,method,ageing_bucket,gross_receivable,historical_loss_pct,loss_rate_pct,expected_credit_loss
+1,Provision matrix,Not yet due,6103014045.84,0.35,0.38,23335484.51
+2,Provision matrix,1-30 days,2660023020.54,0.36,0.40,10562951.41
+3,Provision matrix,31-60 days,521368715.28,1.88,2.06,10756097.28
+4,Provision matrix,61-90 days,170673698.90,8.43,9.28,15831077.88
+5,Provision matrix,91-180 days,16636541.47,47.14,51.86,8627480.82
+6,Provision matrix,181-360 days,17353716.80,88.67,97.54,16926771.98
+7,Provision matrix,Over 360 days,32605026.92,90.11,100.00,32605026.92
+8,Individually assessed,Customers who have stopped paying,28912267.71,,100.00,28912267.71

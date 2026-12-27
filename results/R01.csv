@@ -1,0 +1,8 @@
+﻿ageing_bucket,invoices,balance_ngn_m,share_pct,in_dispute_ngn_m
+Not yet due,1424,6103.0,63.9,19.1
+1-30 days,766,2660.0,27.9,18.4
+31-60 days,218,521.4,5.5,0.3
+61-90 days,77,173.9,1.8,4.6
+91-180 days,64,39.0,0.4,5.4
+181-360 days,67,17.7,0.2,17.4
+Over 360 days,220,35.5,0.4,34.7

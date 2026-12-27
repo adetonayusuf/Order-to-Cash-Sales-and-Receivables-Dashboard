@@ -1,0 +1,32 @@
+table Branch
+	lineageTag: e24e5062-0293-52b1-af44-3447a889289e
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 796ff429-384c-5add-ba8e-b8030470f825
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column Branch
+		dataType: string
+		lineageTag: 45469f14-3022-532f-bd2d-09a88505ab14
+		summarizeBy: none
+		sourceColumn: branch_name
+
+	column Region
+		dataType: string
+		lineageTag: 7881ae0b-7175-553d-b3fb-440c31e922fa
+		summarizeBy: none
+		sourceColumn: region
+
+	partition Branch = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "branch"]}[Data]
+				in
+				    Data
+

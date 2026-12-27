@@ -1,0 +1,8 @@
+﻿description,documents,amount,gross_value
+Balance per AR subledger,,9433395127.17,
+In the GL but not in the subledger,6,100000.00,14700000.00
+Never posted to the GL,12,-42244132.04,42244132.04
+Posted to the GL at the wrong amount,10,9000000.00,27000000.00
+Posted to the GL in the next period,8,-25329451.15,25329451.15
+Balance per GL control account,,9374921543.98,
+Unexplained,,0.00,

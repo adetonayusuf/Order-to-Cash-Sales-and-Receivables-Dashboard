@@ -1,0 +1,42 @@
+table Targets
+	lineageTag: 7ba0f740-c0ac-56db-80d2-0116f86aaa0a
+
+	column 'Target Month'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: ecd92208-f947-553e-824c-9ea6162c1038
+		summarizeBy: none
+		sourceColumn: target_month
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fd2379f-467b-5fb9-a9b9-d1157f753241
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column Category
+		dataType: string
+		lineageTag: cc73ef94-257d-5a92-9970-ac01fe4d82e5
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'Target Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 5abc040d-e4cf-5c42-b594-23aa68d44bf1
+		summarizeBy: none
+		sourceColumn: target_net_sales
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "targets"]}[Data]
+				in
+				    Data
+

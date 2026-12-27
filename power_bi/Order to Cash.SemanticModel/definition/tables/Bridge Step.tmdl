@@ -1,0 +1,27 @@
+table 'Bridge Step'
+	isHidden
+	lineageTag: 277c1f6b-470c-552c-9a93-5d9ef72aab47
+
+	column 'Step No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b23de5e9-361a-5773-97ba-fc9d77586c4a
+		summarizeBy: none
+		sourceColumn: step_no
+
+	column Step
+		dataType: string
+		lineageTag: bf4857f8-953b-5b1b-ae1f-2caa00cf35f4
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: 'Step No'
+
+	partition 'Bridge Step' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [step_no = Int64.Type, step = text], {{1, "Last year"}, {2, "Price"}, {3, "Volume"}, {4, "Mix"}, {5, "This year"}})
+				in
+				    Source
+

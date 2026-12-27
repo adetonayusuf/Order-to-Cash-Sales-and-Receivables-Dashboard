@@ -1,0 +1,80 @@
+relationship 23445ab3-f377-5cd7-b898-8cd1f5d5bf83
+	fromColumn: Sales.'Invoice Date'
+	toColumn: Date.Date
+
+relationship 50ab18c8-7d93-5d8f-b4b0-68e88a6db680
+	fromColumn: Sales.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship be4bfd44-f139-5883-88e4-229d5c3f8109
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 537cd7a2-1009-5516-a578-0cac5aa5525a
+	fromColumn: Sales.'Branch Key'
+	toColumn: Branch.'Branch Key'
+
+relationship 56b20470-a8d7-5c9c-9f79-1d5768658c48
+	fromColumn: Sales.'Rep Key'
+	toColumn: 'Sales Rep'.'Rep Key'
+
+relationship be2ad31d-205c-59db-964d-7ba4cc911cb5
+	fromColumn: 'Credit Notes'.'Credit Note Date'
+	toColumn: Date.Date
+
+relationship 4a58b26e-4029-5fd6-9ce3-d630125ea56a
+	fromColumn: 'Credit Notes'.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 208246c4-4777-5bec-a829-ee464a14139a
+	fromColumn: 'Credit Notes'.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 4b4bd0c9-96b4-5450-ba6d-79ad817e0e4a
+	fromColumn: 'Credit Notes'.'Branch Key'
+	toColumn: Branch.'Branch Key'
+
+relationship 3ba7ec4f-c144-5a56-9d02-96982fa41497
+	fromColumn: Targets.'Target Month'
+	toColumn: Date.Date
+
+relationship 502e3773-35ea-5551-b913-0182e2fd062d
+	fromColumn: Targets.'Branch Key'
+	toColumn: Branch.'Branch Key'
+
+relationship a959a67f-0a64-58a8-b628-c3cc671d4477
+	fromColumn: 'AR Movements'.'Transaction Date'
+	toColumn: Date.Date
+
+relationship cf96b58e-93e6-5379-89aa-5b96599a3692
+	fromColumn: 'AR Movements'.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 3d0e371d-7879-56b6-b710-2d696944e02b
+	fromColumn: 'AR Movements'.'Branch Key'
+	toColumn: Branch.'Branch Key'
+
+relationship 3c9c1d46-590a-518e-8a0e-b1fe05bdde25
+	fromColumn: 'AR Snapshot'.'Snapshot Date'
+	toColumn: Date.Date
+
+relationship 4e939ceb-c8b7-55fa-82af-240447e7a97f
+	fromColumn: 'AR Snapshot'.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 8add900f-de2b-504a-8fd9-e2e70be52f86
+	fromColumn: 'AR Snapshot'.'Branch Key'
+	toColumn: Branch.'Branch Key'
+
+relationship 70803148-d169-5bbb-8e3d-a0d24df2f48b
+	fromColumn: Payments.'Allocated Date'
+	toColumn: Date.Date
+
+relationship 6c760c89-f1a3-5d35-ad41-b6335ab102e6
+	fromColumn: Payments.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 20e143cd-6ff0-5cac-b017-df95e6305b5a
+	fromColumn: Payments.'Branch Key'
+	toColumn: Branch.'Branch Key'
+

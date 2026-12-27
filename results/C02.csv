@@ -1,0 +1,37 @@
+﻿document_no,document_type,transaction_date,posting_date,subledger_amount,gl_amount,difference,cause
+MJ001,Manual journal,,2024-12-11,0,3800000.00,3800000.00,In the GL but not in the subledger
+MJ002,Manual journal,,2026-07-26,0,2700000.00,2700000.00,In the GL but not in the subledger
+MJ003,Manual journal,,2025-04-24,0,900000.00,900000.00,In the GL but not in the subledger
+MJ004,Manual journal,,2026-04-07,0,-3900000.00,-3900000.00,In the GL but not in the subledger
+MJ005,Manual journal,,2025-08-26,0,-2500000.00,-2500000.00,In the GL but not in the subledger
+MJ006,Manual journal,,2026-07-29,0,-900000.00,-900000.00,In the GL but not in the subledger
+INV013737,Invoice,2024-07-17,,10316986.29,0,-10316986.29,Never posted to the GL
+INV017747,Invoice,2024-10-28,,1510590.00,0,-1510590.00,Never posted to the GL
+INV025292,Invoice,2025-04-24,,1608401.58,0,-1608401.58,Never posted to the GL
+INV025817,Invoice,2025-05-07,,1073226.25,0,-1073226.25,Never posted to the GL
+INV031491,Invoice,2025-09-21,,2011368.00,0,-2011368.00,Never posted to the GL
+INV031559,Invoice,2025-09-22,,2236862.94,0,-2236862.94,Never posted to the GL
+INV035587,Invoice,2025-12-09,,3237386.73,0,-3237386.73,Never posted to the GL
+INV036098,Invoice,2025-12-17,,3153727.50,0,-3153727.50,Never posted to the GL
+INV039345,Invoice,2026-02-26,,7469079.44,0,-7469079.44,Never posted to the GL
+INV043820,Invoice,2026-05-25,,1859805.90,0,-1859805.90,Never posted to the GL
+INV043896,Invoice,2026-05-27,,1295671.16,0,-1295671.16,Never posted to the GL
+INV047458,Invoice,2026-08-07,,6471026.25,0,-6471026.25,Never posted to the GL
+RC008394,Receipt,2024-07-24,2024-07-24,-16040353.20,-10640353.20,5400000.00,Posted to the GL at the wrong amount
+RC011912,Receipt,2024-12-03,2024-12-03,-5645523.29,-6545523.29,-900000.00,Posted to the GL at the wrong amount
+RC014282,Receipt,2025-02-25,2025-02-25,-1092908.24,-192908.24,900000.00,Posted to the GL at the wrong amount
+RC019692,Receipt,2025-09-15,2025-09-15,-13009566.05,-10309566.05,2700000.00,Posted to the GL at the wrong amount
+RC020713,Receipt,2025-10-22,2025-10-22,-1080966.09,-180966.09,900000.00,Posted to the GL at the wrong amount
+RC020915,Receipt,2025-10-29,2025-10-29,-7335305.42,-3735305.42,3600000.00,Posted to the GL at the wrong amount
+RC024025,Receipt,2026-02-05,2026-02-05,-1461607.78,-4161607.78,-2700000.00,Posted to the GL at the wrong amount
+RC026545,Receipt,2026-05-04,2026-05-04,-3254298.59,-2354298.59,900000.00,Posted to the GL at the wrong amount
+RC027462,Receipt,2026-06-02,2026-06-02,-5178073.29,-1578073.29,3600000.00,Posted to the GL at the wrong amount
+RC029402,Receipt,2026-07-31,2026-07-31,-1785897.32,-7185897.32,-5400000.00,Posted to the GL at the wrong amount
+INV050122,Invoice,2026-09-27,2026-10-01,2049112.41,0,-2049112.41,Posted to the GL in the next period
+INV050125,Invoice,2026-09-27,2026-10-01,1394591.97,0,-1394591.97,Posted to the GL in the next period
+INV050170,Invoice,2026-09-27,2026-10-01,433270.25,0,-433270.25,Posted to the GL in the next period
+INV050186,Invoice,2026-09-28,2026-10-01,9310455.60,0,-9310455.60,Posted to the GL in the next period
+INV050194,Invoice,2026-09-28,2026-10-01,2964267.62,0,-2964267.62,Posted to the GL in the next period
+INV050225,Invoice,2026-09-29,2026-10-01,5318223.60,0,-5318223.60,Posted to the GL in the next period
+INV050263,Invoice,2026-09-30,2026-10-01,3334109.47,0,-3334109.47,Posted to the GL in the next period
+INV050277,Invoice,2026-09-30,2026-10-01,525420.23,0,-525420.23,Posted to the GL in the next period

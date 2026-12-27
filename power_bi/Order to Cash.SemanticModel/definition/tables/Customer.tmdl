@@ -1,0 +1,58 @@
+table Customer
+	lineageTag: 9abc41a8-8945-5373-9424-ade267050d7d
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f20e02f-fd54-5c05-81d8-46ef6574aea2
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Customer Code'
+		dataType: string
+		lineageTag: c47ba8a5-ef86-55eb-8562-50a5e81aac29
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	column Customer
+		dataType: string
+		lineageTag: 6b5b9fcc-17b4-5574-81a7-833f40e13c85
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column 'Customer Group'
+		dataType: string
+		lineageTag: 513357af-9a6b-59be-aa3d-525731d5af80
+		summarizeBy: none
+		sourceColumn: customer_group
+
+	column Channel
+		dataType: string
+		lineageTag: ff010cba-6808-5087-84b6-7c5b9be57251
+		summarizeBy: none
+		sourceColumn: channel
+
+	column 'Payment Terms Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 28af6151-ffb2-5de1-9461-8bd074425af4
+		summarizeBy: none
+		sourceColumn: payment_terms_days
+
+	column 'Credit Limit'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 38dabb12-74d6-575a-91b1-a5416d823304
+		summarizeBy: none
+		sourceColumn: credit_limit
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "customer"]}[Data]
+				in
+				    Data
+

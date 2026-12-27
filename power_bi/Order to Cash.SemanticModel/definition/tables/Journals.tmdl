@@ -1,0 +1,52 @@
+table Journals
+	lineageTag: 68b6f0e5-4749-55c1-8b96-86f498d9072f
+
+	column 'Line No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2441fa1e-2b74-5c89-8f44-a6f6ec38dc9c
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column 'Journal No'
+		dataType: string
+		lineageTag: 6325acb8-2e4a-59e6-8581-b83c6a5d8be3
+		summarizeBy: none
+		sourceColumn: journal_no
+
+	column Description
+		dataType: string
+		lineageTag: 43e6f6f2-2f85-5961-a9cc-de87df4b1c2b
+		summarizeBy: none
+		sourceColumn: description
+
+	column Account
+		dataType: string
+		lineageTag: 6964dc0b-c328-5c7f-94bc-daab4484d22f
+		summarizeBy: none
+		sourceColumn: account
+
+	column Debit
+		dataType: decimal
+		formatString: #,0;(#,0);""
+		lineageTag: 2f2f5766-3aec-5745-b9e0-1e110aef47bc
+		summarizeBy: none
+		sourceColumn: debit
+
+	column Credit
+		dataType: decimal
+		formatString: #,0;(#,0);""
+		lineageTag: 8928aead-e354-5f49-be95-06b5b7a725c9
+		summarizeBy: none
+		sourceColumn: credit
+
+	partition Journals = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "journals"]}[Data]
+				in
+				    Data
+

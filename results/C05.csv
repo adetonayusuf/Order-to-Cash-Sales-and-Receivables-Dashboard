@@ -1,0 +1,20 @@
+﻿journal_no,affects,description,account_code,account_name,debit,credit
+J1,GL only,Post invoices that never reached the GL,1200,AR control,42244132.04,0.00
+J1,GL only,Post invoices that never reached the GL,2210,VAT payable,0.00,2184070.04
+J1,GL only,Post invoices that never reached the GL,4000,Revenue,0.00,40060062.00
+J2,GL only,Bring September invoices posted in October into September,1200,AR control,25329451.15,0.00
+J2,GL only,Bring September invoices posted in October into September,2210,VAT payable,0.00,1339841.65
+J2,GL only,Bring September invoices posted in October into September,4000,Revenue,0.00,23989609.50
+J3,GL only,Correct customer receipts posted at the wrong amount,1010,Bank,9000000.00,0.00
+J3,GL only,Correct customer receipts posted at the wrong amount,1200,AR control,0.00,9000000.00
+J4,GL only,Reverse unsupported manual journals to AR control,6500,Bad debts,100000.00,0.00
+J4,GL only,Reverse unsupported manual journals to AR control,1200,AR control,0.00,100000.00
+J5,GL and subledger,Cancel duplicate invoices,2210,VAT payable,8712203.96,0.00
+J5,GL and subledger,Cancel duplicate invoices,4000,Revenue,136474847.75,0.00
+J5,GL and subledger,Cancel duplicate invoices,1200,AR control,0.00,145187051.71
+J6,GL and subledger,Reverse receipts entered twice,1200,AR control,203141955.62,0.00
+J6,GL and subledger,Reverse receipts entered twice,1010,Bank,0.00,203141955.62
+J7,GL and subledger,Bill VAT left off taxable products,1200,AR control,5248200.06,0.00
+J7,GL and subledger,Bill VAT left off taxable products,2210,VAT payable,0.00,5248200.06
+J8,GL only,Recognise the IFRS 9 expected credit loss allowance,6510,Impairment loss on receivables,147557158.51,0.00
+J8,GL only,Recognise the IFRS 9 expected credit loss allowance,1290,Expected credit loss allowance,0.00,147557158.51

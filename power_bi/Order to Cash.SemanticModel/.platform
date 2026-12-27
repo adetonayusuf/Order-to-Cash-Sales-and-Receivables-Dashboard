@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Order to Cash"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bda703ec-bb64-5ed6-b494-2cee2406a205"
+  }
+}

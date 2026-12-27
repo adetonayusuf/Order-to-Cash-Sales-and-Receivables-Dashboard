@@ -1,0 +1,48 @@
+table 'Credit Loss'
+	lineageTag: a40bc4a0-dcd2-5388-97c5-7e14e9c94887
+
+	column 'Line No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: adf0fd2d-43f5-5977-98f3-d4f1aa670edd
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column 'Ageing Bucket'
+		dataType: string
+		lineageTag: 22536bb3-1378-550f-be96-9f4bc9552927
+		summarizeBy: none
+		sourceColumn: ageing_bucket
+		sortByColumn: 'Line No'
+
+	column 'Gross Receivable'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: bd788db5-2077-5237-8483-c905bc289e94
+		summarizeBy: none
+		sourceColumn: gross_receivable
+
+	column 'Loss Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5a8fbe7c-7752-570f-a867-2213a0f80f55
+		summarizeBy: none
+		sourceColumn: loss_rate
+
+	column 'Expected Credit Loss'
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: a8603336-cfcd-5daf-86d0-0b04d978ac87
+		summarizeBy: none
+		sourceColumn: expected_credit_loss
+
+	partition 'Credit Loss' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "credit_loss"]}[Data]
+				in
+				    Data
+

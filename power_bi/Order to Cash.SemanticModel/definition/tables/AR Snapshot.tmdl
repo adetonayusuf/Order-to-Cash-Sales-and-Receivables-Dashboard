@@ -1,0 +1,91 @@
+table 'AR Snapshot'
+	lineageTag: 50bac0e7-485b-5b10-b1d6-ccccb53d596a
+
+	column 'Snapshot Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 51176195-253c-5b80-90a1-90f98cfeeae1
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+	column 'Item Type'
+		dataType: string
+		lineageTag: f5c76aeb-203d-51ce-81fc-0baf6c573ac1
+		summarizeBy: none
+		sourceColumn: item_type
+
+	column 'Document No'
+		dataType: string
+		lineageTag: c7b6dc80-5b77-5266-b157-7557fa4af4f9
+		summarizeBy: none
+		sourceColumn: document_no
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4286ac91-5eca-5b06-b918-4c5674cc2a10
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Branch Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2532495-ba30-5f87-9cbe-322e6ba111ee
+		summarizeBy: none
+		sourceColumn: branch_key
+
+	column 'Days Overdue'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 749f1bc0-0bd8-5e06-aeb4-2a7818a77ac4
+		summarizeBy: none
+		sourceColumn: days_overdue
+
+	column 'Ageing Bucket'
+		dataType: string
+		lineageTag: 15d58de4-d9f6-5957-bc6b-3ad56dbedc16
+		summarizeBy: none
+		sourceColumn: ageing_bucket
+		sortByColumn: 'Ageing Sort'
+
+	column 'Ageing Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d15e907-0497-5afd-8bf7-7467a64ae679
+		summarizeBy: none
+		sourceColumn: ageing_sort
+
+	column Balance
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: dd535a67-2718-5bf5-9db0-ae5eb9687206
+		summarizeBy: none
+		sourceColumn: balance
+
+	column 'Is Duplicate'
+		dataType: boolean
+		lineageTag: 293302c6-fdc5-54ce-9745-a77bbef4681c
+		summarizeBy: none
+		sourceColumn: is_duplicate
+
+	column 'Is Disputed'
+		dataType: boolean
+		lineageTag: 1b244864-e971-558f-b2e2-7a0a3ca4677c
+		summarizeBy: none
+		sourceColumn: is_disputed
+
+	partition 'AR Snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties = false]),
+				    Data = Source{[Schema = "pbi", Item = "ar_snapshot"]}[Data]
+				in
+				    Data
+
